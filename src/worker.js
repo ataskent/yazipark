@@ -46,6 +46,6 @@ async function isle(req, env) {
   if (eposta) ileti.replyTo = eposta;
   if (!env.ALICI) { console.error("ALICI tanımlı değil"); return yanit(502, { hata: "ayar" }); }
   try { await env.EMAIL.send(ileti); }
-  catch (e) { console.error("gonderim", e.code, e.message); return yanit(502, { hata: "gonderim" }); }
+  catch (e) { console.error("gonderim", e.code, e.message); return yanit(502, { hata: "gonderim", kod: e.code || e.name }); }
   return yanit(200, { tamam: true });
 }
