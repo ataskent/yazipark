@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazıpark Bilgi Sistemleri | Yazılım Geliştirme ve Danışmanlık</title>
+<meta name="description" content="Yazıpark Bilgi Sistemleri Ltd. Şti.: yapay zeka çözümleri, RAX Framework, Reflex Mikro Eğitim, PDKS, proje yönetimi, CRM ve özel yazılım geliştirme.">
+<meta name="theme-color" content="#C61E22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23C61E22' fill-rule='evenodd' d='M100%200Q144.34%2055.66%20200%20100Q144.34%20144.34%20100%20200Q55.66%20144.34%200%20100Q55.66%2055.66%20100%200ZM100%207L170%20100L100%20193L30%20100Z'/%3E%3C/svg%3E">
+<style>
+:root{--red:#C61E22;--red2:#E3373E;--red-d:#8F1215;--ink:#1C2230;--muted:#5B6476;--line:#E6E8EE;--soft:#F5F6F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+header .plate{background:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);display:inline-block;transition:box-shadow .3s,padding .3s}
+header.scrolled{background:#fff;box-shadow:0 6px 20px rgba(28,34,48,.08)}header.scrolled .plate{box-shadow:none;padding:10px 0}
+.menu{display:flex;gap:28px;align-items:center}.menu a{color:#fff;font-weight:600;transition:opacity .2s}.menu a:hover{opacity:.8}
+header.scrolled .menu a{color:var(--ink)}
+.menu .cta{background:#fff;color:var(--red)!important;padding:10px 22px;border-radius:999px}header.scrolled .menu .cta{background:var(--red);color:#fff!important}
+.burger{display:none;background:none;border:0;width:44px;height:44px}.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto}header.scrolled .burger span{background:var(--ink)}
+.hero{position:relative;background:linear-gradient(135deg,var(--red2) 0%,var(--red) 45%,var(--red-d) 100%);color:#fff;padding:170px 0 210px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
+.hero .shapes{position:absolute;inset:0;pointer-events:none}
+.hero .shapes path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+.hero .shapes .f{fill:rgba(255,255,255,.07);stroke:none}
+.drift{animation:drift 14s ease-in-out infinite}.drift.b{animation-duration:18s;animation-direction:reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,24px)}}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.15);font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.badge i{width:8px;height:8px;background:#fff;transform:rotate(45deg)}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.2rem);line-height:1.06;font-weight:800;letter-spacing:-.025em;margin:22px 0 22px}
+.hero p{font-size:1.18rem;opacity:.92;max-width:600px;margin:0 0 36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:8px;font-weight:600;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
+.btn-w{background:#fff;color:var(--red);box-shadow:0 14px 30px rgba(0,0,0,.2)}.btn-w:hover{transform:translateY(-3px)}
+.btn-o{border:1.5px solid rgba(255,255,255,.7);color:#fff}.btn-o:hover{background:rgba(255,255,255,.12)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.cube{position:relative;width:100%;max-width:420px;margin-left:auto;aspect-ratio:1}
+.cube .d{position:absolute;inset:0;margin:auto;transform:rotate(45deg);border-radius:14px}
+.cube .d1{width:70%;height:70%;background:rgba(255,255,255,.12);animation:pulse 6s ease-in-out infinite}
+.cube .d2{width:52%;height:52%;background:rgba(255,255,255,.18);animation:pulse 6s ease-in-out infinite -2s}
+.cube .d3{width:34%;height:34%;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.25);display:grid;place-items:center}
+.cube .d3 svg{width:62%;transform:rotate(-45deg)}
+@keyframes pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.06)}}
+.cube .chip{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:700;font-size:.9rem;box-shadow:0 16px 34px rgba(0,0,0,.2);display:flex;gap:10px;align-items:center;animation:bob 5s ease-in-out infinite}
+.cube .chip svg{width:22px;height:22px;color:var(--red)}
+.cube .c1{left:-6%;top:18%}.cube .c2{right:-4%;top:46%;animation-delay:-1.6s}.cube .c3{left:8%;bottom:6%;animation-delay:-3.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-cards{margin-top:-140px;position:relative;z-index:5}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fc .c{background:#fff;border-radius:14px;padding:32px;box-shadow:0 24px 60px rgba(28,34,48,.14);border-top:4px solid var(--red)}
+.fc .c b{display:block;font-size:1.5rem;color:var(--red);margin-bottom:4px}.fc .c span{color:var(--muted)}
+section{padding:110px 0}
+.title{text-align:center;max-width:760px;margin:0 auto 60px}
+.title .k{display:inline-block;color:var(--red);font-weight:800;letter-spacing:.16em;font-size:.8rem;text-transform:uppercase}
+.title h2{font-size:clamp(2rem,3.8vw,3rem);margin:12px 0 14px;line-height:1.12;letter-spacing:-.02em}
+.title p{color:var(--muted);font-size:1.08rem;margin:0}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.s{padding:40px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .35s,color .35s}
+.s:nth-child(3n){border-right:0}.s:nth-last-child(-n+3){border-bottom:0}
+.s:hover{background:var(--red);color:#fff}
+.s .i{width:46px;height:46px;color:var(--red);margin-bottom:22px;transition:color .35s,transform .35s}.s:hover .i{color:#fff;transform:scale(1.1) rotate(-6deg)}
+.s h3{margin:0 0 10px;font-size:1.3rem}.s p{margin:0 0 14px;color:var(--muted);transition:color .35s}.s:hover p,.s:hover li{color:rgba(255,255,255,.9)}
+.s ul{margin:0;padding:0;list-style:none}.s li{font-size:.92rem;padding:3px 0;color:var(--ink)}.s li::before{content:"→ ";color:var(--red)}.s:hover li::before{color:#fff}
+.ai{background:#fff}
+.ai .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.ai h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.12;margin:12px 0 18px}
+.ai .k{color:var(--red);font-weight:700;letter-spacing:.2em;font-size:.74rem;text-transform:uppercase}
+.ai p.l{color:var(--muted);font-size:1.08rem}
+.flow{display:grid;gap:14px}
+.fl{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:0 10px 30px rgba(28,34,48,.07);transition:transform .3s}
+.fl:hover{transform:translateX(8px)}
+.fl .ic{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--red2),var(--red-d));display:grid;place-items:center;color:#fff}.fl .ic svg{width:30px;height:30px}
+.fl b{display:block;font-size:1.08rem}.fl span{color:var(--muted);font-size:.95rem}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.p{border-radius:14px;overflow:hidden;position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;color:#fff;background:var(--ink);transition:transform .35s}
+.p:hover{transform:translateY(-8px)}
+.p::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 260px at 80% 0%,rgba(227,55,62,.7),transparent 70%);transition:opacity .4s;opacity:.8}.p:hover::before{opacity:1}
+.p .pm{position:absolute;right:-50px;top:-50px;width:220px;opacity:.14;transition:transform .8s}.p:hover .pm{transform:rotate(45deg)}
+.p .t{position:relative;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#FFB3B5;font-weight:700}
+.p h3{position:relative;font-size:1.8rem;margin:8px 0 12px}.p p{position:relative;margin:0;color:#D5DAE4}
+.stack{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:50px}
+.stack span{padding:10px 20px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.92rem}
+.timeline{position:relative;max-width:820px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--red),rgba(198,30,34,.1))}
+.tl{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:18px 0}
+.tl .n{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:1.3rem;display:grid;place-items:center;position:relative;z-index:1;transition:background .3s,color .3s}
+.tl:hover .n{background:var(--red);color:#fff}
+.tl h3{margin:12px 0 4px;font-size:1.25rem}.tl p{margin:0;color:var(--muted)}
+.contact{padding:0}
+.cwrap{background:linear-gradient(135deg,var(--red2),var(--red) 50%,var(--red-d));color:#fff;padding:110px 0 120px;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%);position:relative;overflow:hidden}
+.cwrap .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.cwrap h2{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;margin:0 0 18px}
+.cwrap p{opacity:.9;font-size:1.1rem;margin:0 0 30px}
+.ccard{background:#fff;color:var(--ink);border-radius:14px;padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.cl{margin:0;display:grid;gap:18px}.cl div{padding-left:18px;border-left:3px solid var(--red)}.cl dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}.cl dd{margin:2px 0 0;font-size:1.05rem;font-weight:500}.cl a{color:var(--ink)}
+footer{background:var(--ink);color:#AEB5C4;padding:40px 0;font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}footer a{color:#AEB5C4}footer .legal{display:grid;gap:4px;text-align:right}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.reveal.on{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:980px){.hero .grid,.ai .grid,.cwrap .grid{grid-template-columns:1fr}.cube{max-width:320px;margin:20px auto 0}
+.fc,.svcs,.prods{grid-template-columns:1fr 1fr}.s:nth-child(3n){border-right:1px solid var(--line)}.s:nth-child(2n){border-right:0}.s:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.s:nth-last-child(-n+2){border-bottom:0}
+.burger{display:block}.menu{display:none;position:absolute;top:80px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:10px 28px 22px;background:#fff;box-shadow:0 20px 30px rgba(0,0,0,.1)}.menu.open{display:flex}.menu a{color:var(--ink)!important;padding:12px 0}.menu .cta{background:var(--red);color:#fff!important;padding:10px 22px;margin-top:6px}
+footer .legal{text-align:left}}
+@media (max-width:640px){.fc,.svcs,.prods{grid-template-columns:1fr}.s{border-right:0!important;border-bottom:1px solid var(--line)!important}.s:last-child{border-bottom:0!important}.hero{padding:140px 0 180px}section{padding:80px 0}}
+
+header .plate{background:none!important;box-shadow:none!important;padding:0!important}
+header.scrolled{background:linear-gradient(135deg,var(--red2),var(--red) 55%,var(--red-d));box-shadow:0 8px 24px rgba(143,18,21,.3)}
+header.scrolled .menu a{color:#fff}header.scrolled .menu .cta{background:#fff;color:var(--red)!important}
+header.scrolled .burger span{background:#fff}
+
+.hero{padding:0;clip-path:none;min-height:92vh;display:grid;place-items:center;text-align:center}
+.hero .inner{position:relative;z-index:2;padding:150px 0 190px}
+.hero .glow{position:absolute;width:820px;height:820px;left:50%;top:0;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,transparent 70%);filter:blur(8px);animation:breathe 8s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+.markbox{position:relative;width:120px;height:120px;margin:0 auto 150px}
+.markbox .bigmark{position:relative;z-index:2;width:120px;height:120px;filter:drop-shadow(0 0 26px rgba(255,255,255,.55));animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* Halkaların merkezi logonun 192px altında: iç halka (r=200) logonun yan köşelerinden geçer */
+.markbox .orbit{position:absolute;left:50%;top:calc(60px + 191px - 280px);width:560px;height:560px;transform:translateX(-50%);z-index:0;overflow:visible}
+.markbox .glow{top:calc(60px + 191px)}
+.orbit .r1,.orbit .r2{transform-origin:280px 280px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{margin:0 auto 22px;max-width:900px;font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:1.08}
+.hero .grad{background:linear-gradient(90deg,#fff 0%,#FFD3D4 50%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero .grad{position:relative;display:inline-block;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:none;animation:aiGlow 10s ease-in-out infinite}
+@keyframes aiGlow{0%,10%,90%,100%{text-shadow:0 0 0 rgba(255,255,255,0),0 0 0 rgba(255,255,255,0)}45%,55%{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 26px rgba(255,255,255,.55)}}
+.hero .grad::after,.hero .grad::before{content:"";position:absolute;width:.34em;height:.34em;right:.45em;top:-.07em;z-index:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.95));pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M100 0Q144.34 55.66 200 100Q144.34 144.34 100 200Q55.66 144.34 0 100Q55.66 55.66 100 0ZM100 7L170 100L100 193L30 100Z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;animation:aiMark 12s ease-in-out infinite}
+.hero .grad::before{right:auto;top:auto;left:1.54em;bottom:-.14em;animation-delay:-6s}
+@keyframes aiMark{0%,100%{opacity:0}45%,55%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero .grad,.hero .grad::after,.hero .grad::before{animation:none}.hero .grad::after,.hero .grad::before{opacity:1}}
+.hero p{margin:0 auto 38px;max-width:680px}
+.hero .inner .reveal.d1{position:relative;z-index:2}
+.hero .btns{justify-content:center}
+.ticker{margin-top:60px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ticker span{font-size:.85rem;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08)}
+@media (max-width:640px){.markbox{margin-bottom:120px}.markbox .orbit{width:440px;height:440px;top:calc(60px + 145px - 220px)}.hero .inner{padding:120px 0 170px}}
+.hero{clip-path:polygon(0 0,100% 0,100% 88%,0 100%);min-height:0;place-items:start center;
+background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%)}
+.hero .inner{padding:92px 0 190px}
+.markbox{width:100px;height:100px;margin-bottom:60px}
+.markbox .bigmark{width:100px;height:100px}
+/* 100px elmas: yan köşeler merkezden 50px; iç halka r=200 için merkez 194px aşağıda */
+.markbox .orbit{top:calc(50px + 194px - 280px)}
+.markbox .glow{top:calc(50px + 194px)}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);margin-bottom:16px}
+.hero p{font-size:1.1rem;margin-bottom:28px}
+.hero .ticker{margin-top:40px}
+@media (max-width:640px){.hero .inner{padding:90px 0 160px}.markbox{margin-bottom:56px}.markbox .orbit{top:calc(50px + 150px - 220px)}}
+/* Giriş: yapay zeka ağı ve devre izleri */
+.orbit .nl{stroke:rgba(255,255,255,.16);stroke-width:1}
+.orbit .ct{stroke:rgba(255,255,255,.28);stroke-width:1.2;stroke-dasharray:3 6;animation:ctflow 2.5s linear infinite}
+@keyframes ctflow{to{stroke-dashoffset:-18}}
+.orbit .pad{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.2}
+.orbit .nd{fill:#fff;opacity:.5;animation:ndp 3s ease-in-out infinite}
+@keyframes ndp{0%,100%{opacity:.35}50%{opacity:1}}
+.orbit .sig{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.95))}
+.orbit .cg{fill:rgba(255,255,255,.45);font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;animation:cgf 5s ease-in-out infinite}
+@keyframes cgf{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.6;transform:translateY(-6px)}}
+/* Elips yörüngeler */
+.ell{fill:none;stroke:rgba(255,255,255,.32);stroke-width:1.2}
+.el{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}.el.sm{opacity:.75}
+.ell.dim{stroke:rgba(255,255,255,.12)}
+.ell.dash2{stroke-dasharray:2 7;stroke:rgba(255,255,255,.3)}
+.sat{fill:#fff}
+.pl-ring{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+.tilt{transform-origin:280px 280px}
+@keyframes tilt{to{transform:rotate(360deg)}}
+/* İletişim: unvan başlıksız ve vurgulu */
+.ccard .firm{margin:0 0 22px;font-size:1.55rem;font-weight:800;line-height:1.25;color:var(--red);letter-spacing:-.01em}
+.ccard .firm small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+/* Uzay katmanı: siyah alacalar (bulutsu) ve yıldızlar */
+.space{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.neb{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:multiply;animation:nebula 26s ease-in-out infinite}
+.neb.n1{width:620px;height:420px;left:-140px;top:-60px;background:radial-gradient(circle,rgba(10,8,14,.75),rgba(10,8,14,0) 70%)}
+.neb.n2{width:520px;height:520px;right:-160px;top:120px;background:radial-gradient(circle,rgba(16,10,20,.7),rgba(16,10,20,0) 70%);animation-duration:32s;animation-direction:reverse}
+.neb.n3{width:700px;height:360px;left:30%;bottom:-120px;background:radial-gradient(circle,rgba(8,6,12,.65),rgba(8,6,12,0) 70%);animation-duration:38s}
+.neb.n4{width:300px;height:220px;left:12%;top:48%;background:radial-gradient(circle,rgba(20,12,24,.55),rgba(20,12,24,0) 70%);animation-duration:22s}
+.neb.n5{width:360px;height:240px;right:14%;top:-40px;background:radial-gradient(circle,rgba(12,8,16,.5),rgba(12,8,16,0) 70%);animation-duration:29s;animation-direction:reverse}
+@keyframes nebula{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.12)}}
+.dust{position:absolute;inset:-10%;background:
+ radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.4),transparent),
+ radial-gradient(1px 1px at 40% 80%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 85% 20%,rgba(255,255,255,.45),transparent);
+ background-size:240px 240px;opacity:.6;animation:drift2 120s linear infinite}
+@keyframes drift2{to{transform:translate(-240px,-120px)}}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.stars circle{fill:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.shoot{position:absolute;top:18%;left:-10%;width:160px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9));transform:rotate(-18deg);opacity:0;animation:shoot 9s ease-in 3s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}3%{opacity:1}12%{opacity:0;transform:translate(900px,-290px) rotate(-18deg)}100%{opacity:0}}
+.hero .shapes{z-index:0;opacity:.45}
+.hero .glow{background:radial-gradient(circle,rgba(255,255,255,.24),rgba(255,255,255,.05) 45%,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.neb,.dust,.stars circle,.shoot{animation:none}.shoot{display:none}}
+
+#urunler .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#urunler .prod{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(28,34,48,.08);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+#urunler .prod:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(28,34,48,.16)}
+#urunler .prod .art{height:190px;background:linear-gradient(135deg,#F6C9CA,#FBE3E3 60%,#FFF1F1);position:relative;overflow:hidden}
+#urunler .prod .art svg{width:100%;height:100%;display:block}
+#urunler .prod .body{padding:26px 26px 30px}
+#urunler .prod .tag{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+#urunler .prod h3{font-size:1.35rem;margin:8px 0 10px}
+#urunler .prod p{margin:0;color:var(--muted);font-size:.96rem}
+#urunler .float{animation:aFloat 7s ease-in-out infinite}#urunler .float.d2{animation-delay:-2.3s}
+@keyframes aFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#urunler .pulse{animation:aPulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes aPulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+#urunler .dash{stroke-dasharray:6 8;animation:aDash 1.6s linear infinite}
+@keyframes aDash{to{stroke-dashoffset:-28}}
+@media (max-width:980px){#urunler .products{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#urunler .products{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#urunler .float,#urunler .pulse,#urunler .dash{animation:none}}
+
+/* Kurumsal tipografi ve biçim */
+body{font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.005em}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
+.hero h1{font-weight:700;letter-spacing:-.03em}
+.title .k{font-weight:700;letter-spacing:.2em;font-size:.74rem}
+.title .k::before,.ai .k::before{content:"";display:inline-block;width:22px;height:2px;background:var(--red);vertical-align:middle;margin-right:10px}
+header .menu a{font-weight:500;letter-spacing:.01em}
+p,li,dd{line-height:1.65}
+#surec{scroll-margin-top:72px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="cila">
+/* ===== Cila: görünüm iyileştirmeleri (içerik aynı) ===== */
+:root{--glass:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.28)}
+::selection{background:var(--red);color:#fff}
+/* Üst menü: cam görünüm */
+header.scrolled{background:linear-gradient(135deg,rgba(143,18,21,.92),rgba(212,38,43,.92));-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 10px 30px rgba(80,8,10,.28),inset 0 -1px 0 rgba(255,255,255,.12)}
+header .menu a:not(.cta){position:relative;padding:6px 0}
+header .menu a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+header .menu a:not(.cta):hover::after{transform:scaleX(1);transform-origin:left}
+header .menu a:hover{opacity:1}
+header .menu .cta{box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .25s,box-shadow .25s}
+header .plate{display:flex!important;align-items:center;line-height:0}header .plate svg{display:block}
+header .menu .cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+/* Giriş: film greni, kenar gölgesi, aşağı kaydır işareti */
+.hero .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 35%,transparent 55%,rgba(40,4,6,.45) 100%)}
+.hero h1{text-shadow:0 2px 30px rgba(60,6,8,.25)}
+.hero p{text-shadow:0 1px 14px rgba(60,6,8,.25)}
+.hero .ticker span{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:var(--glass);border-color:var(--glass-b);transition:background .3s,transform .3s}
+.hero .ticker span:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.cue{position:absolute;left:50%;bottom:16%;z-index:3;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.65);border-radius:14px;display:block}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* Butonlar: parlama süpürmesi */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-w::before,.btn-o::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .7s ease;z-index:-1}
+.btn-w:hover::before,.btn-o:hover::before{left:130%}
+.btn-w svg{transition:transform .3s}.btn-w:hover svg{transform:translateX(4px)}
+.btn-o{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}
+/* Üst üste binen kartlar */
+.fc .c{position:relative;border-top:0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--red2),#FFB3B5 45%,var(--line)) border-box;border:2px solid transparent;transition:transform .35s,box-shadow .35s}
+.fc .c::before{content:"";position:absolute;left:32px;top:-2px;width:56px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--red2),var(--red-d))}
+.fc .c{border-radius:50% / 9px}
+.fc .c::before{left:50%;margin-left:-28px}
+.fc .c:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(28,34,48,.18)}
+.fc .c{border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M1 3Q50 -1 99 3Q101 50 99 97Q50 101 1 97Q-1 50 1 3Z'/%3E%3C/svg%3E") center/calc(100% - 4px) calc(100% - 4px) no-repeat,linear-gradient(135deg,var(--red2),#FFB3B5 45%,var(--line));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M1 3Q50 -1 99 3Q101 50 99 97Q50 101 1 97Q-1 50 1 3Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M1 3Q50 -1 99 3Q101 50 99 97Q50 101 1 97Q-1 50 1 3Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.fc .c:hover{box-shadow:none}
+.fc .c::before{top:0}
+.fc{filter:drop-shadow(0 22px 36px rgba(28,34,48,.14))}
+.fc .c{-webkit-mask:none;mask:none;border:2px solid transparent;border-radius:14px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--red2),#FFB3B5 45%,var(--line)) border-box}
+.fc .c::before{top:-2px}
+.fc .c b{display:flex;align-items:center;gap:10px}
+.fc .c b::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(135deg,var(--red2),var(--red-d));flex:none}
+/* Bölüm başlıkları */
+.title h2{position:relative;padding-bottom:18px}
+.title h2::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:3px;margin-left:-32px;border-radius:3px;background:linear-gradient(90deg,var(--red2),var(--red-d))}
+section{position:relative}
+#urunler::before,#surec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(198,30,34,.10) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+main{position:relative;z-index:0}
+/* Imleci izleyen ışık (kartlar) */
+.spot-card{position:relative;isolation:isolate}
+.spot-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(227,55,62,.12),transparent 60%)}
+.spot-card:hover::after{opacity:1}
+/* Yapay zeka akışı */
+.fl{border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.fl:hover{border-color:rgba(198,30,34,.35);box-shadow:0 18px 40px rgba(28,34,48,.10)}
+.fl .ic{position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(198,30,34,.28)}
+.fl .ic::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.fl:hover .ic::after{transform:translateX(120%)}
+/* Ürünler */
+#urunler .prod{position:relative}
+#urunler .prod .art svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#urunler .prod:hover .art svg{transform:scale(1.05)}
+#urunler .prod::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,var(--red2),transparent 40%,transparent 60%,var(--red-d));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+#urunler .prod:hover::before{opacity:1}
+#urunler .prod .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#FCEEEE}
+.stack span{transition:border-color .25s,color .25s,transform .25s}
+.stack span:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+/* Hizmetler: düz kırmızı yerine geçişli kırmızı */
+.svcs{box-shadow:0 20px 50px rgba(28,34,48,.06)}
+.s{isolation:isolate;transition:background .4s,color .4s,transform .4s}
+.s:hover{background:linear-gradient(140deg,var(--red2) 0%,var(--red) 55%,var(--red-d) 100%)}
+.s:hover::after{opacity:0!important}
+/* Süreç: kaydırdıkça dolan çizgi */
+.timeline::after{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:var(--red);transform-origin:top;transform:scaleY(var(--tp,0));box-shadow:0 0 10px rgba(198,30,34,.5)}
+.tl .n{box-shadow:0 8px 20px rgba(198,30,34,.15)}
+.tl.on .n{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+/* İletişim: uzay dokusu ve cam kart */
+.cwrap .space{z-index:0}
+.cwrap .wrap{position:relative;z-index:2}
+.ccard{position:relative;transition:transform .4s,box-shadow .4s}
+.ccard:hover{transform:translateY(-4px);box-shadow:0 40px 90px rgba(0,0,0,.3)}
+.ccard::before{content:"";position:absolute;left:36px;right:36px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--red2),var(--red-d))}
+.cl div{transition:border-color .3s,padding-left .3s}.cl div:hover{padding-left:22px}
+/* İletişim formu */
+.cform{margin:0 0 26px;padding:28px;display:grid;gap:14px}
+.cform label{display:grid;gap:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cform label small{display:inline;text-transform:none;letter-spacing:0;font-weight:500}
+.cform input,.cform textarea{font:inherit;font-size:1rem;letter-spacing:normal;text-transform:none;font-weight:400;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);width:100%;transition:border-color .2s,background .2s}
+.cform textarea{resize:vertical;min-height:110px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--red);background:#fff}
+.cform .bad{border-color:var(--red)}
+.btn-r{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red-d));box-shadow:0 12px 26px rgba(143,18,21,.3)}.btn-r:hover{transform:translateY(-2px)}
+.cform .st{font-size:.92rem;color:var(--muted)}.cform .st:empty{display:none}
+/* Alt bilgi */
+footer{position:relative;background:linear-gradient(180deg,#1C2230,#141923)}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red-d),var(--red2),var(--red-d))}
+/* Yukarı çık */
+.totop{position:fixed;right:10px;bottom:22px;z-index:55;width:46px;height:46px;border-radius:12px;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red-d));box-shadow:0 12px 28px rgba(143,18,21,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+@media (max-width:640px){.cue{display:none}.totop{right:8px;bottom:14px}}
+#surec .title{max-width:none;margin-bottom:28px}
+#surec .title h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.float-cards{margin-top:-118px}
+/* Daha belirgin siyah alacalar */
+.neb.n1{background:radial-gradient(circle,rgba(10,8,14,.92),rgba(10,8,14,0) 70%)}
+.neb.n2{background:radial-gradient(circle,rgba(16,10,20,.88),rgba(16,10,20,0) 70%)}
+.neb.n3{background:radial-gradient(circle,rgba(8,6,12,.85),rgba(8,6,12,0) 70%)}
+.neb.n4{background:radial-gradient(circle,rgba(20,12,24,.78),rgba(20,12,24,0) 70%)}
+.neb.n5{background:radial-gradient(circle,rgba(12,8,16,.72),rgba(12,8,16,0) 70%)}
+.neb.n6{width:440px;height:300px;left:56%;top:34%;background:radial-gradient(circle,rgba(10,6,14,.6),rgba(10,6,14,0) 70%);animation-duration:34s}
+.neb.n7{width:400px;height:280px;left:-60px;bottom:4%;background:radial-gradient(circle,rgba(14,8,18,.65),rgba(14,8,18,0) 70%);animation-duration:27s;animation-direction:reverse}
+/* Logo çevresi: daha sakin, göz metne kaysın */
+.markbox .orbit{opacity:.7}
+.orbit .sig{opacity:0;animation:sigFade 16s ease-in-out infinite}
+.orbit .sig:nth-of-type(3n){animation-duration:21s;animation-delay:-7s}
+.orbit .sig:nth-of-type(3n+1){animation-duration:26s;animation-delay:-15s}
+.orbit .sig:nth-of-type(5n){animation-delay:-3s}
+@keyframes sigFade{0%,62%,100%{opacity:0}76%,86%{opacity:.4}}
+.orbit .ct{animation-duration:9s}
+.orbit .nd{animation-duration:7s;animation-name:ndpSoft}
+@keyframes ndpSoft{0%,100%{opacity:.35}50%{opacity:.65}}
+.orbit .cg{animation-duration:12s;animation-name:cgfSoft}
+@keyframes cgfSoft{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.4;transform:translateY(-3px)}}
+/* Ağ çizgileri: her biri farklı kesikli */
+.orbit .nl:nth-of-type(4n+1){stroke-dasharray:6 5}
+.orbit .nl:nth-of-type(4n+2){stroke-dasharray:14 4 2 4}
+.orbit .nl:nth-of-type(5n+3){stroke-dasharray:1.5 5;stroke-linecap:round}
+.orbit .nl:nth-of-type(6n+4){stroke-dasharray:22 9 5 12 3 7}
+.orbit .nl:nth-of-type(7n+5){stroke-dasharray:3 3 10 6 1 8 16 4}
+.orbit .nl:nth-of-type(9n+6){stroke-dasharray:18 46}
+.orbit .nl:nth-of-type(11n+7){stroke-dasharray:40 30 4 30}
+.orbit .nl:nth-of-type(13n+9){stroke:none}
+.hero .grad::after,.hero .grad::before{display:none!important}
+@media (prefers-reduced-motion:reduce){.cue span,.tl.on .n{animation:none}.btn-w::before,.btn-o::before,.fl .ic::after{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#" class="plate" aria-label="Yazıpark ana sayfa"><svg viewBox="0 0 470 100" style="height:30px;width:auto" role="img" aria-label="YAZIPARK"><title>YAZIPARK</title><path fill="#FFFFFF" fill-rule="evenodd" transform="scale(0.5)" d="M100 0Q144.34 55.66 200 100Q144.34 144.34 100 200Q55.66 144.34 0 100Q55.66 55.66 100 0ZM100 7L170 100L100 193L30 100Z"/><path fill="#FFFFFF" d="M138.7 66.7V52.8L122 33.3H127.3L140.7 49.1H141.2L154.7 33.3H159.7L142.9 52.8V66.7ZM165.2 66.7 182.3 33.3H187.3L204.4 66.7H199.7L195.3 58.1H174L169.7 66.7ZM175.8 54.5H193.5L188.1 43.8Q187.8 43.2 187.4 42.3Q186.9 41.4 186.4 40.4Q186 39.4 185.6 38.5Q185.2 37.6 184.9 37.1H184.5Q184 38.2 183.3 39.5Q182.7 40.9 182.2 42Q181.6 43.2 181.2 43.9ZM215.9 66.7V64.5L242.6 37H217.5V33.3H249.9V35.5L223.1 63H250.3V66.7ZM266.2 66.7V33.3H270.5V66.7ZM289.3 66.7V33.3H312.5Q315.6 33.3 317.9 34.6Q320.2 35.9 321.4 38.2Q322.6 40.5 322.6 43.5Q322.6 46.4 321.4 48.7Q320.2 51 317.9 52.3Q315.7 53.6 312.5 53.6H293.6V66.7ZM293.6 49.9H311.6Q314.9 49.9 316.6 48.1Q318.2 46.4 318.2 43.5Q318.2 41.5 317.5 40.1Q316.7 38.6 315.2 37.8Q313.7 37 311.6 37H293.6ZM330.5 66.7 347.6 33.3H352.6L369.7 66.7H365L360.6 58.1H339.3L335 66.7ZM341.1 54.5H358.8L353.4 43.8Q353.1 43.2 352.7 42.3Q352.2 41.4 351.8 40.4Q351.3 39.4 350.9 38.5Q350.5 37.6 350.2 37.1H349.8Q349.3 38.2 348.7 39.5Q348 40.9 347.5 42Q346.9 43.2 346.6 43.9ZM384.7 66.7V33.3H409.1Q412.3 33.3 414.5 34.6Q416.7 35.9 417.9 38.1Q419 40.3 419 43.1Q419 46.3 417.4 48.8Q415.7 51.3 412.6 52.4L419.9 66.7H415.1L408.2 53.1H389V66.7ZM389 49.5H408.2Q411.3 49.5 413 47.7Q414.7 45.9 414.7 43.2Q414.7 41.3 413.9 39.9Q413.1 38.5 411.7 37.8Q410.3 37 408.2 37H389ZM435.9 66.7V33.3H440.2V53L463.6 33.3H469.4L453.8 46.6L470 66.7H464.5L450.5 49.2L440.2 57.5V66.7Z"/></svg></a><button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu"><a href="#yapay-zeka">Yapay Zeka</a><a href="#urunler">Ürünler</a><a href="#hizmetler">Hizmetler</a><a href="#surec">Nasıl Çalışırız</a><a class="cta" href="#iletisim">İletişim</a></nav></div></header>
+<main>
+<div class="hero"><svg class="shapes" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g class="drift"><path class="f" d="M1150 -60 L1450 240 L1150 540 L850 240 Z"/><path d="M1150 20 L1370 240 L1150 460 L930 240 Z"/></g>
+<g class="drift b"><path d="M120 480 L280 640 L120 800 L-40 640 Z"/><path class="f" d="M380 60 l40 40 -40 40 -40 -40z"/></g>
+<path d="M0 700 C300 600 500 760 800 650 S1200 560 1400 620"/>
+<path d="M0 150 C280 60 520 210 760 120 S1180 40 1400 160"/>
+</svg><div class="space" aria-hidden="true"><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><div class="neb n4"></div><div class="neb n5"></div><div class="neb n6"></div><div class="neb n7"></div><div class="dust"></div><svg class="stars" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice"><circle cx="466" cy="124" r="0.7" style="animation-delay:-0.3s;animation-duration:4.4s"/><circle cx="527" cy="48" r="1.8" style="animation-delay:-0.9s;animation-duration:2.8s"/><circle cx="602" cy="197" r="1.8" style="animation-delay:-1.7s;animation-duration:5.4s"/><circle cx="178" cy="183" r="1.8" style="animation-delay:-3.8s;animation-duration:4.5s"/><circle cx="571" cy="801" r="0.7" style="animation-delay:-2.2s;animation-duration:3.0s"/><circle cx="604" cy="443" r="1.8" style="animation-delay:-1.2s;animation-duration:5.4s"/><circle cx="260" cy="477" r="0.9" style="animation-delay:-1.5s;animation-duration:4.4s"/><circle cx="90" cy="49" r="0.9" style="animation-delay:-2.0s;animation-duration:4.4s"/><circle cx="1119" cy="382" r="1.4" style="animation-delay:-1.4s;animation-duration:3.4s"/><circle cx="259" cy="639" r="0.7" style="animation-delay:-2.3s;animation-duration:4.3s"/><circle cx="1260" cy="598" r="1.1" style="animation-delay:-2.4s;animation-duration:2.8s"/><circle cx="737" cy="135" r="1.1" style="animation-delay:-0.6s;animation-duration:4.2s"/><circle cx="56" cy="548" r="1.8" style="animation-delay:-2.3s;animation-duration:5.6s"/><circle cx="452" cy="570" r="1.8" style="animation-delay:-2.0s;animation-duration:5.3s"/><circle cx="99" cy="77" r="1.1" style="animation-delay:-1.9s;animation-duration:4.8s"/><circle cx="87" cy="575" r="1.8" style="animation-delay:-4.0s;animation-duration:5.4s"/><circle cx="410" cy="316" r="1.1" style="animation-delay:-0.1s;animation-duration:4.1s"/><circle cx="242" cy="96" r="0.7" style="animation-delay:-0.9s;animation-duration:3.5s"/><circle cx="1063" cy="326" r="1.4" style="animation-delay:-0.3s;animation-duration:4.1s"/><circle cx="791" cy="724" r="1.4" style="animation-delay:-3.5s;animation-duration:3.5s"/><circle cx="598" cy="294" r="1.4" style="animation-delay:-3.8s;animation-duration:3.0s"/><circle cx="254" cy="190" r="0.9" style="animation-delay:-0.0s;animation-duration:5.4s"/><circle cx="263" cy="231" r="0.9" style="animation-delay:-1.7s;animation-duration:3.8s"/><circle cx="816" cy="782" r="1.8" style="animation-delay:-3.8s;animation-duration:4.8s"/><circle cx="1065" cy="374" r="1.8" style="animation-delay:-1.6s;animation-duration:3.9s"/><circle cx="149" cy="520" r="0.7" style="animation-delay:-0.8s;animation-duration:5.9s"/><circle cx="635" cy="90" r="1.8" style="animation-delay:-0.2s;animation-duration:2.5s"/><circle cx="218" cy="83" r="1.1" style="animation-delay:-2.5s;animation-duration:2.7s"/><circle cx="299" cy="309" r="1.1" style="animation-delay:-3.8s;animation-duration:4.6s"/><circle cx="683" cy="95" r="1.4" style="animation-delay:-4.0s;animation-duration:4.1s"/><circle cx="697" cy="70" r="0.7" style="animation-delay:-3.0s;animation-duration:5.1s"/><circle cx="689" cy="567" r="1.8" style="animation-delay:-0.1s;animation-duration:5.8s"/><circle cx="761" cy="120" r="1.8" style="animation-delay:-3.7s;animation-duration:5.2s"/><circle cx="429" cy="527" r="0.7" style="animation-delay:-2.8s;animation-duration:3.4s"/><circle cx="528" cy="137" r="0.9" style="animation-delay:-2.1s;animation-duration:5.2s"/><circle cx="475" cy="183" r="0.9" style="animation-delay:-3.2s;animation-duration:5.4s"/><circle cx="1065" cy="186" r="1.8" style="animation-delay:-2.0s;animation-duration:5.1s"/><circle cx="1425" cy="648" r="1.4" style="animation-delay:-1.0s;animation-duration:4.9s"/><circle cx="1377" cy="367" r="1.1" style="animation-delay:-3.8s;animation-duration:3.8s"/><circle cx="317" cy="186" r="0.9" style="animation-delay:-1.4s;animation-duration:4.2s"/><circle cx="1419" cy="500" r="0.7" style="animation-delay:-1.9s;animation-duration:4.8s"/><circle cx="1151" cy="70" r="0.7" style="animation-delay:-3.6s;animation-duration:5.2s"/><circle cx="1080" cy="392" r="0.9" style="animation-delay:-1.7s;animation-duration:4.7s"/><circle cx="125" cy="776" r="1.4" style="animation-delay:-1.9s;animation-duration:5.1s"/><circle cx="122" cy="130" r="0.9" style="animation-delay:-0.1s;animation-duration:4.6s"/><circle cx="670" cy="538" r="1.8" style="animation-delay:-3.3s;animation-duration:5.9s"/><circle cx="946" cy="287" r="1.8" style="animation-delay:-2.2s;animation-duration:2.6s"/><circle cx="1151" cy="596" r="0.7" style="animation-delay:-2.1s;animation-duration:5.8s"/><circle cx="625" cy="715" r="0.9" style="animation-delay:-0.1s;animation-duration:3.2s"/><circle cx="722" cy="626" r="1.1" style="animation-delay:-1.0s;animation-duration:4.0s"/><circle cx="189" cy="746" r="1.1" style="animation-delay:-3.6s;animation-duration:4.8s"/><circle cx="1174" cy="424" r="1.8" style="animation-delay:-0.5s;animation-duration:3.0s"/><circle cx="735" cy="716" r="0.9" style="animation-delay:-2.4s;animation-duration:5.2s"/><circle cx="216" cy="116" r="1.8" style="animation-delay:-2.9s;animation-duration:4.4s"/><circle cx="469" cy="425" r="1.8" style="animation-delay:-1.9s;animation-duration:5.2s"/><circle cx="1272" cy="47" r="0.9" style="animation-delay:-1.1s;animation-duration:5.2s"/><circle cx="731" cy="461" r="0.7" style="animation-delay:-1.8s;animation-duration:4.6s"/><circle cx="728" cy="420" r="1.1" style="animation-delay:-1.8s;animation-duration:4.4s"/><circle cx="688" cy="772" r="1.8" style="animation-delay:-3.5s;animation-duration:5.8s"/><circle cx="374" cy="459" r="0.9" style="animation-delay:-3.4s;animation-duration:3.0s"/><circle cx="175" cy="363" r="0.7" style="animation-delay:-2.7s;animation-duration:4.0s"/><circle cx="306" cy="248" r="0.7" style="animation-delay:-3.6s;animation-duration:3.0s"/><circle cx="1031" cy="541" r="0.9" style="animation-delay:-1.0s;animation-duration:3.0s"/><circle cx="674" cy="612" r="0.7" style="animation-delay:-1.6s;animation-duration:4.2s"/><circle cx="1425" cy="683" r="0.9" style="animation-delay:-2.8s;animation-duration:6.0s"/><circle cx="581" cy="345" r="1.1" style="animation-delay:-1.3s;animation-duration:5.0s"/><circle cx="28" cy="454" r="1.4" style="animation-delay:-2.8s;animation-duration:3.8s"/><circle cx="745" cy="242" r="0.7" style="animation-delay:-0.5s;animation-duration:5.7s"/><circle cx="329" cy="719" r="0.7" style="animation-delay:-1.1s;animation-duration:2.6s"/><circle cx="1122" cy="222" r="0.9" style="animation-delay:-3.3s;animation-duration:5.5s"/><circle cx="973" cy="776" r="1.4" style="animation-delay:-0.6s;animation-duration:5.7s"/><circle cx="822" cy="574" r="0.7" style="animation-delay:-1.1s;animation-duration:5.3s"/><circle cx="264" cy="734" r="1.1" style="animation-delay:-3.8s;animation-duration:4.7s"/><circle cx="1154" cy="69" r="0.9" style="animation-delay:-0.3s;animation-duration:5.5s"/><circle cx="653" cy="278" r="1.8" style="animation-delay:-1.7s;animation-duration:5.7s"/><circle cx="895" cy="35" r="0.9" style="animation-delay:-3.8s;animation-duration:5.9s"/><circle cx="377" cy="149" r="1.1" style="animation-delay:-2.5s;animation-duration:4.4s"/><circle cx="296" cy="365" r="0.9" style="animation-delay:-1.1s;animation-duration:5.3s"/><circle cx="1432" cy="30" r="0.7" style="animation-delay:-2.9s;animation-duration:4.4s"/><circle cx="273" cy="389" r="1.4" style="animation-delay:-0.4s;animation-duration:5.4s"/><circle cx="622" cy="406" r="1.4" style="animation-delay:-3.9s;animation-duration:3.6s"/><circle cx="310" cy="188" r="0.9" style="animation-delay:-3.3s;animation-duration:5.0s"/><circle cx="916" cy="332" r="1.1" style="animation-delay:-3.9s;animation-duration:5.4s"/><circle cx="21" cy="513" r="1.1" style="animation-delay:-1.7s;animation-duration:2.7s"/><circle cx="958" cy="312" r="1.8" style="animation-delay:-2.7s;animation-duration:3.5s"/><circle cx="349" cy="240" r="1.4" style="animation-delay:-0.7s;animation-duration:3.4s"/><circle cx="5" cy="299" r="1.1" style="animation-delay:-3.9s;animation-duration:4.4s"/><circle cx="352" cy="792" r="1.1" style="animation-delay:-0.9s;animation-duration:3.1s"/><circle cx="483" cy="69" r="1.1" style="animation-delay:-2.0s;animation-duration:3.2s"/><circle cx="727" cy="4" r="1.1" style="animation-delay:-3.3s;animation-duration:3.0s"/><circle cx="845" cy="323" r="1.1" style="animation-delay:-1.2s;animation-duration:3.3s"/><circle cx="843" cy="434" r="0.9" style="animation-delay:-2.6s;animation-duration:5.0s"/><circle cx="1266" cy="319" r="1.1" style="animation-delay:-2.9s;animation-duration:4.2s"/><circle cx="409" cy="507" r="0.9" style="animation-delay:-0.2s;animation-duration:5.4s"/><circle cx="1284" cy="514" r="1.8" style="animation-delay:-0.6s;animation-duration:4.3s"/><circle cx="726" cy="685" r="0.7" style="animation-delay:-3.3s;animation-duration:4.5s"/><circle cx="1286" cy="560" r="0.9" style="animation-delay:-0.3s;animation-duration:2.6s"/><circle cx="917" cy="787" r="1.4" style="animation-delay:-3.3s;animation-duration:4.5s"/><circle cx="904" cy="514" r="0.9" style="animation-delay:-2.0s;animation-duration:2.5s"/><circle cx="1149" cy="614" r="1.8" style="animation-delay:-3.6s;animation-duration:2.8s"/><circle cx="757" cy="611" r="1.4" style="animation-delay:-1.0s;animation-duration:2.8s"/><circle cx="382" cy="598" r="0.9" style="animation-delay:-0.9s;animation-duration:4.8s"/><circle cx="663" cy="693" r="0.7" style="animation-delay:-1.9s;animation-duration:4.9s"/><circle cx="1104" cy="506" r="0.9" style="animation-delay:-0.3s;animation-duration:3.0s"/><circle cx="366" cy="609" r="1.1" style="animation-delay:-2.5s;animation-duration:3.0s"/><circle cx="695" cy="398" r="0.7" style="animation-delay:-2.8s;animation-duration:4.9s"/><circle cx="419" cy="424" r="1.4" style="animation-delay:-1.9s;animation-duration:5.2s"/><circle cx="1430" cy="450" r="1.1" style="animation-delay:-3.9s;animation-duration:5.8s"/><circle cx="25" cy="376" r="1.8" style="animation-delay:-3.9s;animation-duration:4.1s"/><circle cx="387" cy="172" r="0.9" style="animation-delay:-0.3s;animation-duration:2.8s"/></svg></div><div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div class="wrap inner">
+<div class="markbox reveal"><div class="glow"></div><svg class="orbit" viewBox="0 0 560 560" fill="none" aria-hidden="true"><path id="nn0" class="nl" d="M543.9 326.5 L494.2 358.0"/><path id="nn1" class="nl" d="M543.9 326.5 L452.3 485.3"/><path id="nn2" class="nl" d="M494.2 358.0 L452.3 485.3"/><path id="nn3" class="nl" d="M494.2 358.0 L107.7 485.3"/><path id="nn4" class="nl" d="M452.3 485.3 L394.0 477.5"/><path id="nn5" class="nl" d="M394.0 477.5 L280.0 548.0"/><path id="nn6" class="nl" d="M394.0 477.5 L240.4 504.5"/><path id="nn7" class="nl" d="M280.0 548.0 L240.4 504.5"/><path id="nn8" class="nl" d="M240.4 504.5 L107.7 485.3"/><path id="nn9" class="nl" d="M240.4 504.5 L47.9 146.0"/><path id="nn10" class="nl" d="M107.7 485.3 L105.3 426.6"/><path id="nn11" class="nl" d="M107.7 485.3 L16.1 326.5"/><path id="nn12" class="nl" d="M105.3 426.6 L16.1 326.5"/><path id="nn13" class="nl" d="M16.1 326.5 L52.0 280.0"/><path id="nn14" class="nl" d="M52.0 280.0 L47.9 146.0"/><path id="nn15" class="nl" d="M52.0 280.0 L105.3 133.4"/><path id="nn16" class="nl" d="M52.0 280.0 L371.7 28.2"/><path id="nn17" class="nl" d="M47.9 146.0 L105.3 133.4"/><path id="nn18" class="nl" d="M105.3 133.4 L188.3 28.2"/><path id="nn19" class="nl" d="M188.3 28.2 L240.4 55.5"/><path id="nn20" class="nl" d="M188.3 28.2 L371.7 28.2"/><path id="nn21" class="nl" d="M240.4 55.5 L543.9 326.5"/><path id="nn22" class="nl" d="M240.4 55.5 L371.7 28.2"/><path id="nn23" class="nl" d="M371.7 28.2 L394.0 82.5"/><path id="nn24" class="nl" d="M394.0 82.5 L512.1 146.0"/><path id="nn25" class="nl" d="M394.0 82.5 L494.2 202.0"/><path id="nn26" class="nl" d="M512.1 146.0 L494.2 202.0"/><path id="nn27" class="nl" d="M494.2 202.0 L543.9 326.5"/><path id="nn28" class="nl" d="M494.2 202.0 L280.0 548.0"/><path id="ct0" class="ct" d="M485.0 280.0 L573.4 280.0 L573.4 342.4"/><circle class="pad" cx="573.4" cy="342.4" r="3.2"/><path id="ct1" class="ct" d="M425.0 425.0 L425.0 531.6 L443.4 531.6"/><circle class="pad" cx="443.4" cy="531.6" r="3.2"/><path id="ct2" class="ct" d="M135.0 425.0 L28.4 425.0 L28.4 443.4"/><circle class="pad" cx="28.4" cy="443.4" r="3.2"/><path id="ct3" class="ct" d="M75.0 280.0 L75.0 217.6 L-13.4 217.6"/><circle class="pad" cx="-13.4" cy="217.6" r="3.2"/><path id="ct4" class="ct" d="M135.0 135.0 L116.6 135.0 L116.6 28.4"/><circle class="pad" cx="116.6" cy="28.4" r="3.2"/><path id="ct5" class="ct" d="M425.0 135.0 L425.0 116.6 L531.6 116.6"/><circle class="pad" cx="531.6" cy="116.6" r="3.2"/><circle class="nd" cx="543.9" cy="326.5" r="2.6" style="animation-delay:-0.00s"/><circle class="nd" cx="494.2" cy="358.0" r="3.6" style="animation-delay:-0.37s"/><circle class="nd" cx="452.3" cy="485.3" r="2.6" style="animation-delay:-0.74s"/><circle class="nd" cx="394.0" cy="477.5" r="3.6" style="animation-delay:-1.11s"/><circle class="nd" cx="280.0" cy="548.0" r="2.6" style="animation-delay:-1.48s"/><circle class="nd" cx="240.4" cy="504.5" r="3.6" style="animation-delay:-1.85s"/><circle class="nd" cx="107.7" cy="485.3" r="2.6" style="animation-delay:-2.22s"/><circle class="nd" cx="105.3" cy="426.6" r="3.6" style="animation-delay:-2.59s"/><circle class="nd" cx="16.1" cy="326.5" r="2.6" style="animation-delay:-2.96s"/><circle class="nd" cx="52.0" cy="280.0" r="3.6" style="animation-delay:-0.33s"/><circle class="nd" cx="47.9" cy="146.0" r="2.6" style="animation-delay:-0.70s"/><circle class="nd" cx="105.3" cy="133.4" r="3.6" style="animation-delay:-1.07s"/><circle class="nd" cx="188.3" cy="28.2" r="2.6" style="animation-delay:-1.44s"/><circle class="nd" cx="240.4" cy="55.5" r="3.6" style="animation-delay:-1.81s"/><circle class="nd" cx="371.7" cy="28.2" r="2.6" style="animation-delay:-2.18s"/><circle class="nd" cx="394.0" cy="82.5" r="3.6" style="animation-delay:-2.55s"/><circle class="nd" cx="512.1" cy="146.0" r="2.6" style="animation-delay:-2.92s"/><circle class="nd" cx="494.2" cy="202.0" r="3.6" style="animation-delay:-0.29s"/><circle class="sig" r="2.2"><animateMotion dur="3.6s" begin="-2.3s" repeatCount="indefinite"><mpath href="#nn10"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3s" begin="-0.1s" repeatCount="indefinite"><mpath href="#nn4"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite"><mpath href="#nn12"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3s" begin="-0.4s" repeatCount="indefinite"><mpath href="#nn20"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.2s" begin="-0.2s" repeatCount="indefinite"><mpath href="#nn1"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="2.4s" begin="-3.8s" repeatCount="indefinite"><mpath href="#nn2"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="2.4s" begin="-2.3s" repeatCount="indefinite"><mpath href="#nn17"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.2s" begin="-0.2s" repeatCount="indefinite"><mpath href="#nn3"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.0s" begin="-0.0s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct0"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.4s" begin="-0.7s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct1"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.8s" begin="-1.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct2"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4.2s" begin="-2.1s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct3"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4.6s" begin="-2.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct4"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="5.0s" begin="-3.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"><mpath href="#ct5"/></animateMotion></circle><path id="nn29" class="nl" d="M585 230 L512.1 146.0"/><path id="nn30" class="nl" d="M585 230 L543.9 326.5"/><path id="nn31" class="nl" d="M-25 390 L16.1 326.5"/><path id="nn32" class="nl" d="M-25 390 L105.3 426.6"/><path id="nn33" class="nl" d="M300 -15 L240.4 55.5"/><path id="nn34" class="nl" d="M300 -15 L371.7 28.2"/><path id="nn40" class="nl" d="M-330 70 L-250 20"/><path id="nn41" class="nl" d="M-250 20 L-160 40"/><path id="nn42" class="nl" d="M-160 40 L-90 100"/><path id="nn43" class="nl" d="M-90 100 L47.9 146.0"/><path id="nn44" class="nl" d="M-330 70 L-280 150"/><path id="nn45" class="nl" d="M-280 150 L-200 120"/><path id="nn46" class="nl" d="M-200 120 L-160 40"/><path id="nn47" class="nl" d="M-200 120 L-90 100"/><path id="nn48" class="nl" d="M-200 120 L-130 200"/><path id="nn49" class="nl" d="M-130 200 L-150 270"/><path id="nn50" class="nl" d="M-150 270 L-90 310"/><path id="nn51" class="nl" d="M-90 310 L-120 400"/><path id="nn52" class="nl" d="M-120 400 L-160 470"/><path id="nn53" class="nl" d="M-150 270 L-120 400"/><path id="nn54" class="nl" d="M-90 310 L16.1 326.5"/><path id="nn55" class="nl" d="M-160 40 L-60 10"/><path id="nn56" class="nl" d="M-60 10 L-90 100"/><path id="nn57" class="nl" d="M630 70 L700 30"/><path id="nn58" class="nl" d="M700 30 L780 50"/><path id="nn59" class="nl" d="M780 50 L870 90"/><path id="nn60" class="nl" d="M870 90 L895 210"/><path id="nn61" class="nl" d="M780 50 L820 170"/><path id="nn62" class="nl" d="M820 170 L895 210"/><path id="nn63" class="nl" d="M630 70 L650 180"/><path id="nn64" class="nl" d="M650 180 L720 220"/><path id="nn65" class="nl" d="M720 220 L690 320"/><path id="nn66" class="nl" d="M690 320 L655 400"/><path id="nn67" class="nl" d="M650 180 L512.1 146.0"/><path id="nn68" class="nl" d="M720 220 L820 170"/><path id="nn69" class="nl" d="M895 210 L870 360"/><path id="nn70" class="nl" d="M690 320 L543.9 326.5"/><path id="ct10" class="ct" d="M-250 20 L-250 -30 L-320 -30"/><circle class="pad" cx="-320" cy="-30" r="3.2"/><path id="ct11" class="ct" d="M-160 470 L-230 470 L-230 420"/><circle class="pad" cx="-230" cy="420" r="3.2"/><path id="ct12" class="ct" d="M780 50 L780 -10 L850 -10"/><circle class="pad" cx="850" cy="-10" r="3.2"/><path id="ct13" class="ct" d="M690 320 L760 320 L760 280"/><circle class="pad" cx="760" cy="280" r="3.2"/><path id="ct7" class="ct" d="M230 40 L230 -20 L170 -20"/><circle class="pad" cx="170" cy="-20" r="3.2"/><path id="ct8" class="ct" d="M520 200 L600 200 L600 150"/><circle class="pad" cx="600" cy="150" r="3.2"/><path id="ct9" class="ct" d="M60 360 L-20 360 L-20 300"/><circle class="pad" cx="-20" cy="300" r="3.2"/><circle class="nd" cx="585" cy="230" r="3" style="animation-delay:-0.5s"/><circle class="nd" cx="-25" cy="390" r="3" style="animation-delay:-1.2s"/><circle class="nd" cx="300" cy="-15" r="3" style="animation-delay:-1.9s"/><circle class="nd" cx="-330" cy="70" r="2.6" style="animation-delay:-2.4s"/><circle class="nd" cx="-250" cy="20" r="3.6" style="animation-delay:-0.9s"/><circle class="nd" cx="-160" cy="40" r="3" style="animation-delay:-1.6s"/><circle class="nd" cx="-90" cy="100" r="3.6" style="animation-delay:-2.1s"/><circle class="nd" cx="-200" cy="120" r="2.6" style="animation-delay:-0.4s"/><circle class="nd" cx="-280" cy="150" r="3" style="animation-delay:-1.1s"/><circle class="nd" cx="-130" cy="200" r="2.2" style="animation-delay:-2.8s"/><circle class="nd" cx="-150" cy="270" r="3.6" style="animation-delay:-0.6s"/><circle class="nd" cx="-90" cy="310" r="3" style="animation-delay:-1.8s"/><circle class="nd" cx="-120" cy="400" r="2.6" style="animation-delay:-2.3s"/><circle class="nd" cx="-160" cy="470" r="2.2" style="animation-delay:-0.2s"/><circle class="nd" cx="-60" cy="10" r="2.6" style="animation-delay:-1.4s"/><circle class="nd" cx="630" cy="70" r="3" style="animation-delay:-1.3s"/><circle class="nd" cx="700" cy="30" r="2.6" style="animation-delay:-2.7s"/><circle class="nd" cx="780" cy="50" r="3.6" style="animation-delay:-0.7s"/><circle class="nd" cx="870" cy="90" r="3" style="animation-delay:-1.9s"/><circle class="nd" cx="820" cy="170" r="2.6" style="animation-delay:-0.2s"/><circle class="nd" cx="895" cy="210" r="3.6" style="animation-delay:-2.5s"/><circle class="nd" cx="650" cy="180" r="3.6" style="animation-delay:-1.0s"/><circle class="nd" cx="720" cy="220" r="3" style="animation-delay:-2.2s"/><circle class="nd" cx="690" cy="320" r="2.6" style="animation-delay:-0.5s"/><circle class="nd" cx="655" cy="400" r="2.2" style="animation-delay:-1.7s"/><circle class="nd" cx="870" cy="360" r="3" style="animation-delay:-2.9s"/><circle class="sig" r="2.2"><animateMotion dur="3.5s" begin="-1.2s" repeatCount="indefinite"><mpath href="#nn45"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.9s" begin="-2.5s" repeatCount="indefinite"><mpath href="#nn59"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.2s" begin="-0.7s" repeatCount="indefinite"><mpath href="#nn64"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.1s" begin="-1.9s" repeatCount="indefinite"><mpath href="#nn65"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.4s" begin="-1s" repeatCount="indefinite"><mpath href="#nn5"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#nn9"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.2s" begin="-0.6s" repeatCount="indefinite"><mpath href="#nn14"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.4s" begin="-3s" repeatCount="indefinite"><mpath href="#nn16"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite"><mpath href="#nn19"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#nn21"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3s" begin="-0.8s" repeatCount="indefinite"><mpath href="#nn24"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#nn27"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.8s" begin="-3.4s" repeatCount="indefinite"><mpath href="#nn28"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="2.6s" begin="-0.3s" repeatCount="indefinite"><mpath href="#nn29"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.1s" begin="-1.5s" repeatCount="indefinite"><mpath href="#nn32"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="2.9s" begin="-2.2s" repeatCount="indefinite"><mpath href="#nn34"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.3s" begin="-0.9s" repeatCount="indefinite"><mpath href="#nn41"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.7s" begin="-2.7s" repeatCount="indefinite"><mpath href="#nn43"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.1s" begin="-1.2s" repeatCount="indefinite"><mpath href="#nn46"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#nn49"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.4s" begin="-2.1s" repeatCount="indefinite"><mpath href="#nn51"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#nn53"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="3s" begin="-0.3s" repeatCount="indefinite"><mpath href="#nn57"/></animateMotion></circle><circle class="sig" r="2.2"><animateMotion dur="4.2s" begin="-2.9s" repeatCount="indefinite"><mpath href="#nn60"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.6s" begin="-1s" repeatCount="indefinite"><mpath href="#ct10"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4.2s" begin="-2.2s" repeatCount="indefinite"><mpath href="#ct11"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.4s" begin="-0.6s" repeatCount="indefinite"><mpath href="#ct12"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4.6s" begin="-3.1s" repeatCount="indefinite"><mpath href="#ct13"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4s" begin="-2.4s" repeatCount="indefinite"><mpath href="#ct7"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="3.2s" begin="-0.4s" repeatCount="indefinite"><mpath href="#ct8"/></animateMotion></circle><circle class="sig" r="2"><animateMotion dur="4.4s" begin="-1.9s" repeatCount="indefinite"><mpath href="#ct9"/></animateMotion></circle><text class="cg" x="612" y="300" text-anchor="middle" style="animation-delay:-1.1s">[ ]</text><text class="cg" x="-45" y="465" text-anchor="middle" style="animation-delay:-2.7s">=&gt;</text><text class="cg" x="300" y="-35" text-anchor="middle" style="animation-delay:-3.6s">λ</text><text class="cg" x="790" y="280" text-anchor="middle" style="animation-delay:-0.4s">API</text><text class="cg" x="-250" y="240" text-anchor="middle" style="animation-delay:-1.9s">SQL</text><text class="cg" x="-40" y="230" text-anchor="middle" style="animation-delay:-3.2s">&lt;/&gt;</text><text class="cg" x="-230" y="350" text-anchor="middle" style="animation-delay:-2.4s">0101</text><text class="cg" x="850" y="260" text-anchor="middle" style="animation-delay:-1.3s">{ }</text><text class="cg" x="770" y="410" text-anchor="middle" style="animation-delay:-4s">=&gt;</text><text class="cg" x="560" y="60" text-anchor="middle" style="animation-delay:-4.2s">0x1F</text><text class="cg" x="439.0" y="95.6" text-anchor="middle" style="animation-delay:-0s">&lt;/&gt;</text><text class="cg" x="-22.6" y="169.9" text-anchor="middle" style="animation-delay:-1.5s">{ }</text><text class="cg" x="225.3" y="590.2" text-anchor="middle" style="animation-delay:-3s">01</text><text class="cg" x="36.4" y="75.6" text-anchor="middle" style="animation-delay:-2.2s">AI</text><text class="cg" x="565.8" y="445.0" text-anchor="middle" style="animation-delay:-0.8s">f(x)</text></svg><svg class="bigmark" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M100 0Q144.34 55.66 200 100Q144.34 144.34 100 200Q55.66 144.34 0 100Q55.66 55.66 100 0ZM100 7L170 100L100 193L30 100Z"/></svg></div>
+<div class="reveal d1"><h1>Yazılımı <span class="grad">yapay zeka</span> ile işinizin merkezine taşıyoruz</h1><p>Yazıpark Bilgi Sistemleri, 2014'ten bu yana işletmelere özel yazılım geliştiriyor, kurumsal sistemleri birbirine bağlıyor ve yapay zekayı günlük işin içine yerleştiriyor.</p>
+<div class="btns"><a class="btn btn-w" href="#iletisim">Projenizi konuşalım <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#hizmetler">Hizmetlerimiz</a></div>
+<div class="ticker"><span>2014'ten beri</span><span>PMP sertifikalı proje yönetimi</span><span>.NET · PostgreSQL</span><span>Kendi ürünlerimiz</span></div></div>
+</div><a class="cue" href="#yapay-zeka" aria-label="Aşağı kaydır"><span></span></a></div>
+<div class="float-cards"><div class="wrap fc">
+<div class="c reveal"><b>2014'ten beri</b><span>yazılım geliştirme</span></div><div class="c reveal d1"><b>PMP sertifikalı</b><span>proje yönetimi</span></div><div class="c reveal d2"><b>Kendi ürünlerimiz</b><span>RAX, Reflex, İmzadar</span></div>
+</div></div>
+
+<section class="ai" id="yapay-zeka"><div class="wrap grid">
+<div class="reveal"><span class="k">Yapay zeka</span><h2>Sohbet eden değil, iş bitiren yapay zeka</h2><p class="l">Yapay zekayı işletmenizin kurallarıyla çalıştırıyoruz: neyi yapabileceği belli, her adımı kayıtlı, kritik işlemler sizin onayınızla.</p></div>
+<div class="flow"><div class="fl reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><b>Müşteriye anında cevap</b><span>Sık sorulan sorular, fiyat ve saat bilgisi, randevu alma.</span></div></div>
+<div class="fl reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><b>Belgeden sisteme</b><span>Fatura, irsaliye ve sipariş belgelerini okuyup ERP'ye aktarma.</span></div></div>
+<div class="fl reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg></div><div><b>Ölçülebilir sonuç</b><span>Tamamlanan iş sayısı, süre ve maliyet raporları.</span></div></div></div>
+</div></section>
+<section id="urunler"><div class="wrap"><div class="title reveal"><span class="k">Ürünlerimiz</span><h2>Kendi geliştirdiğimiz ürünler</h2><p>Ürünlerimiz müşteri projelerimizin de temelini oluşturuyor; işe sıfırdan değil, sağlam bir zeminden başlıyoruz.</p></div>
+<div class="products">
+      <article class="prod reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 190" fill="none">
+            <rect x="24" y="70" width="86" height="50" rx="10" fill="#1C2230"/><text x="67" y="100" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Segoe UI,Arial,sans-serif">Model</text>
+            <path class="dash" d="M110 95 H160" stroke="#C61E22" stroke-width="2"/>
+            <path d="M175 95 l14 14 -14 14 -14 -14z" fill="#C61E22" transform="translate(0,-14)"/>
+            <path class="dash" d="M189 95 C215 95 215 34 240 34 M189 95 C215 95 215 76 240 76 M189 95 C215 95 215 116 240 116 M189 95 C215 95 215 156 240 156" stroke="#C61E22" stroke-width="2"/>
+            <g font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1C2230">
+              <rect x="240" y="20" width="96" height="28" rx="8" fill="#fff" stroke="#E6E8EE"/><text x="288" y="38" text-anchor="middle">Ekranlar</text>
+              <rect x="240" y="62" width="96" height="28" rx="8" fill="#fff" stroke="#E6E8EE"/><text x="288" y="80" text-anchor="middle">API</text>
+              <rect x="240" y="102" width="96" height="28" rx="8" fill="#fff" stroke="#E6E8EE"/><text x="288" y="120" text-anchor="middle">SQL</text>
+              <rect x="240" y="142" width="96" height="28" rx="8" fill="#fff" stroke="#E6E8EE"/><text x="288" y="160" text-anchor="middle">AI araçları</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body"><span class="tag">Uygulama altyapısı</span><h3>RAX Framework</h3>
+          <p>Model odaklı uygulama çatısı: veri modelini yazdığınızda ekranlar, API'ler, SQL ve yapay zeka araç tanımları kendiliğinden oluşur. .NET ve PostgreSQL üzerinde, çok kiracılı kurumsal uygulamalar için.</p></div>
+      </article>
+      <article class="prod reveal d1">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 190" fill="none">
+            <rect x="116" y="18" width="128" height="160" rx="18" fill="#1C2230"/>
+            <rect x="128" y="34" width="104" height="128" rx="10" fill="#fff"/>
+            <rect x="140" y="48" width="60" height="8" rx="4" fill="#1C2230"/>
+            <rect x="140" y="64" width="80" height="6" rx="3" fill="#C9CDD6"/>
+            <rect x="140" y="84" width="80" height="18" rx="6" fill="#FCEEEE"/><rect x="140" y="84" width="54" height="18" rx="6" fill="#C61E22"/>
+            <rect x="140" y="112" width="80" height="18" rx="6" fill="#F6F7F9" stroke="#E6E8EE"/>
+            <rect x="140" y="136" width="80" height="18" rx="6" fill="#F6F7F9" stroke="#E6E8EE"/>
+            <g class="float"><circle cx="62" cy="70" r="26" fill="#C61E22"/><path d="M50 70l8 8 16-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="float d2"><rect x="262" y="96" width="76" height="46" rx="12" fill="#fff" stroke="#E6E8EE"/><circle cx="300" cy="119" r="14" fill="#C61E22"/><path d="M296 112 l10 7 -10 7z" fill="#fff"/></g>
+          </svg>
+        </div>
+        <div class="body"><span class="tag">Mikro eğitim</span><h3>Reflex Mikro Eğitim</h3>
+          <p>Çalışanlara kısa eğitimler sunan mikro eğitim platformu. RAX üzerinde geliştirildi.</p></div>
+      </article>
+      <article class="prod reveal d2">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 190" fill="none">
+            <rect x="40" y="30" width="110" height="140" rx="10" fill="#fff" stroke="#E6E8EE"/>
+            <rect x="56" y="48" width="60" height="8" rx="4" fill="#1C2230"/>
+            <rect x="56" y="66" width="78" height="6" rx="3" fill="#C9CDD6"/><rect x="56" y="80" width="70" height="6" rx="3" fill="#C9CDD6"/><rect x="56" y="94" width="74" height="6" rx="3" fill="#C9CDD6"/>
+            <path d="M58 140 c10 -14 18 8 28 -4 s14 -10 22 2" stroke="#C61E22" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="dash" d="M150 100 H200" stroke="#C61E22" stroke-width="2"/>
+            <g font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600">
+              <circle cx="222" cy="52" r="16" fill="#C61E22"/><path d="M215 52l5 5 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="222" cy="100" r="16" fill="#C61E22"/><path d="M215 100l5 5 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="222" cy="148" r="16" fill="#fff" stroke="#C61E22" stroke-width="2"/><circle class="pulse" cx="222" cy="148" r="5" fill="#C61E22"/>
+              <path d="M222 68v16M222 116v16" stroke="#C61E22" stroke-width="2"/>
+              <text x="248" y="56" fill="#1C2230">Hazırlayan</text><text x="248" y="104" fill="#1C2230">Onaylayan</text><text x="248" y="152" fill="#C61E22">E-imza</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body"><span class="tag">Onay akışı</span><h3>İmzadar</h3>
+          <p>Belgeler için e-imzalı onay rotaları: kim, hangi sırayla, ne zaman onayladı. ERP sistemleriyle entegre çalışır.</p></div>
+      </article>
+    </div>
+<div class="stack reveal"><span>.NET</span><span>PostgreSQL</span><span>Blazor</span><span>.NET MAUI</span><span>REST API</span><span>Yapay zeka modelleri</span><span>Bulut ve kendi sunucunuz</span></div></div></section>
+<section id="hizmetler"><div class="wrap"><div class="title reveal"><span class="k">Hizmetler</span><h2>Analizden canlıya, işin tamamı</h2><p>İhtiyacı birlikte çıkarır, yazılımı geliştirir, mevcut sistemlerinize bağlar ve canlıya aldıktan sonra da yanınızda oluruz.</p></div>
+<div class="svcs"><article class="s reveal d0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6L19 9.8l-4.8 2.2L12 17l-2.2-5L5 9.8l4.8-2.2z"/><path d="M19 15l.9 1.9L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-1.1z"/></svg><h3>Yapay zeka çalışmaları</h3><p>Yapay zekayı işletmenin gerçek işlerine bağlayan, sınırları ve kayıtları belli çözümler.</p><ul><li>Müşteri hizmetleri ve randevu asistanları</li><li>Belgeden veri okuyup ERP'ye aktarma</li><li>Kurum içi yapay zeka asistanları</li></ul></article><article class="s reveal d1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Özel yazılımlar</h3><p>Hazır paketlerin karşılamadığı süreçler için web, masaüstü ve mobil uygulamalar.</p><ul><li>Depo el terminali uygulamaları</li><li>Üretim takip ekranları</li><li>ERP entegrasyonları ve REST API'ler</li></ul></article><article class="s reveal d2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><h3>PDKS</h3><p>Personel devam kontrol, vardiya ve puantaj çözümleri.</p><ul><li>Giriş-çıkış kayıtlarının raporlanması</li><li>Vardiya ve puantaj hesapları</li><li>İnsan kaynakları sistemlerine aktarım</li></ul></article><article class="s reveal d0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><h3>CRM</h3><p>Müşteri, teklif, görüşme ve satış fırsatlarını tek yerde toplayan çözümler.</p><ul><li>Teklif ve satış takibi</li><li>Görüşme ve arama kayıtları</li><li>Mevcut sistemlerle entegrasyon</li></ul></article><article class="s reveal d1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6M14 13h2"/></svg><h3>Proje yönetimi</h3><p>PMP sertifikalı proje yönetimi danışmanlığı ve proje takip yazılımları.</p><ul><li>Kapsam, plan ve risk yönetimi</li><li>Görev, kaynak ve zaman takibi</li><li>ERP seçimi ve geçiş projeleri</li></ul></article><article class="s reveal d2"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><h3>Veritabanı ve danışmanlık</h3><p>Kurumsal verinin hızlı, güvenli ve doğru çalışması için mimari ve performans desteği.</p><ul><li>PostgreSQL performans iyileştirme</li><li>SQL Server'dan PostgreSQL'e geçiş</li><li>Çok kiracılı mimari tasarımı</li></ul></article></div></div></section>
+<section id="surec" style="padding-top:20px"><div class="wrap"><div class="title reveal"><span class="k">Nasıl çalışırız</span><h2>Küçük başlar, çalışan sonuçla ilerleriz</h2></div><div class="timeline"><div class="tl reveal"><div class="n">1</div><div><h3>Dinleme</h3><p>Sürecinizi ve sizi en çok yoran işi birlikte çıkarırız.</p></div></div><div class="tl reveal"><div class="n">2</div><div><h3>İlk sürüm</h3><p>Kısa sürede gerçek veriyle çalışan ilk sürümü teslim ederiz.</p></div></div><div class="tl reveal"><div class="n">3</div><div><h3>Büyütme</h3><p>Kullanıma göre geliştirir, mevcut sistemlerinize bağlarız.</p></div></div><div class="tl reveal"><div class="n">4</div><div><h3>Destek</h3><p>Canlıya geçişten sonra bakım ve destek veririz.</p></div></div></div></div></section>
+<section class="contact" id="iletisim"><div class="cwrap"><div class="space" aria-hidden="true"><div class="neb n1"></div><div class="neb n3"></div><svg class="stars" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice"><circle cx="651" cy="392" r="1.4" style="animation-delay:-1.8s;animation-duration:5.5s"/><circle cx="273" cy="563" r="1.4" style="animation-delay:-2.5s;animation-duration:5.3s"/><circle cx="136" cy="212" r="0.7" style="animation-delay:-2.2s;animation-duration:5.6s"/><circle cx="914" cy="417" r="1.4" style="animation-delay:-3.9s;animation-duration:4.8s"/><circle cx="886" cy="110" r="0.7" style="animation-delay:-3.3s;animation-duration:2.7s"/><circle cx="51" cy="616" r="0.7" style="animation-delay:-3.1s;animation-duration:3.6s"/><circle cx="851" cy="137" r="0.9" style="animation-delay:-2.6s;animation-duration:4.2s"/><circle cx="954" cy="320" r="1.1" style="animation-delay:-1.6s;animation-duration:4.4s"/><circle cx="1342" cy="58" r="1.1" style="animation-delay:-1.3s;animation-duration:3.3s"/><circle cx="416" cy="49" r="0.7" style="animation-delay:-1.6s;animation-duration:5.5s"/><circle cx="557" cy="671" r="0.7" style="animation-delay:-0.9s;animation-duration:5.7s"/><circle cx="75" cy="263" r="1.4" style="animation-delay:-1.7s;animation-duration:4.5s"/><circle cx="286" cy="472" r="1.1" style="animation-delay:-0.3s;animation-duration:3.7s"/><circle cx="1388" cy="531" r="0.7" style="animation-delay:-0.5s;animation-duration:5.0s"/><circle cx="16" cy="325" r="1.4" style="animation-delay:-0.7s;animation-duration:4.5s"/><circle cx="644" cy="133" r="0.9" style="animation-delay:-1.7s;animation-duration:3.8s"/><circle cx="569" cy="693" r="0.7" style="animation-delay:-1.1s;animation-duration:5.9s"/><circle cx="1157" cy="213" r="0.7" style="animation-delay:-0.8s;animation-duration:3.9s"/><circle cx="1230" cy="449" r="0.7" style="animation-delay:-0.2s;animation-duration:3.0s"/><circle cx="636" cy="7" r="1.1" style="animation-delay:-3.3s;animation-duration:3.9s"/><circle cx="107" cy="146" r="0.9" style="animation-delay:-0.1s;animation-duration:3.8s"/><circle cx="896" cy="89" r="1.4" style="animation-delay:-3.3s;animation-duration:3.0s"/><circle cx="556" cy="439" r="1.1" style="animation-delay:-3.6s;animation-duration:5.4s"/><circle cx="359" cy="133" r="0.9" style="animation-delay:-2.7s;animation-duration:3.9s"/><circle cx="695" cy="55" r="0.7" style="animation-delay:-0.4s;animation-duration:2.6s"/><circle cx="1386" cy="167" r="1.4" style="animation-delay:-1.0s;animation-duration:5.4s"/><circle cx="859" cy="205" r="0.9" style="animation-delay:-3.7s;animation-duration:5.9s"/><circle cx="182" cy="336" r="0.7" style="animation-delay:-1.1s;animation-duration:5.7s"/><circle cx="294" cy="12" r="1.1" style="animation-delay:-1.6s;animation-duration:3.4s"/><circle cx="67" cy="197" r="0.9" style="animation-delay:-0.4s;animation-duration:3.0s"/><circle cx="648" cy="232" r="0.9" style="animation-delay:-2.4s;animation-duration:5.7s"/><circle cx="684" cy="250" r="1.1" style="animation-delay:-3.9s;animation-duration:2.6s"/><circle cx="916" cy="338" r="1.1" style="animation-delay:-1.3s;animation-duration:6.0s"/><circle cx="108" cy="382" r="0.7" style="animation-delay:-3.6s;animation-duration:5.1s"/><circle cx="1013" cy="555" r="1.1" style="animation-delay:-1.4s;animation-duration:4.9s"/><circle cx="1297" cy="610" r="1.4" style="animation-delay:-3.8s;animation-duration:2.6s"/><circle cx="720" cy="10" r="1.4" style="animation-delay:-1.5s;animation-duration:2.5s"/><circle cx="104" cy="63" r="0.7" style="animation-delay:-4.0s;animation-duration:5.6s"/><circle cx="1049" cy="272" r="1.4" style="animation-delay:-1.8s;animation-duration:5.4s"/><circle cx="121" cy="525" r="0.7" style="animation-delay:-1.2s;animation-duration:2.8s"/><circle cx="32" cy="670" r="0.7" style="animation-delay:-2.0s;animation-duration:4.7s"/><circle cx="1325" cy="179" r="0.7" style="animation-delay:-1.5s;animation-duration:3.0s"/><circle cx="881" cy="363" r="1.1" style="animation-delay:-2.6s;animation-duration:4.0s"/><circle cx="1284" cy="229" r="1.1" style="animation-delay:-0.8s;animation-duration:4.0s"/><circle cx="1161" cy="640" r="0.9" style="animation-delay:-1.5s;animation-duration:4.5s"/><circle cx="456" cy="95" r="1.4" style="animation-delay:-1.4s;animation-duration:5.6s"/><circle cx="58" cy="45" r="1.1" style="animation-delay:-3.3s;animation-duration:2.9s"/><circle cx="679" cy="648" r="1.4" style="animation-delay:-1.5s;animation-duration:4.3s"/><circle cx="968" cy="501" r="1.4" style="animation-delay:-1.3s;animation-duration:5.4s"/><circle cx="400" cy="425" r="1.1" style="animation-delay:-2.3s;animation-duration:3.6s"/><circle cx="1140" cy="13" r="0.9" style="animation-delay:-1.6s;animation-duration:3.2s"/><circle cx="1108" cy="186" r="0.9" style="animation-delay:-3.2s;animation-duration:5.9s"/><circle cx="166" cy="76" r="1.1" style="animation-delay:-3.8s;animation-duration:4.9s"/><circle cx="287" cy="333" r="0.9" style="animation-delay:-2.9s;animation-duration:5.1s"/><circle cx="770" cy="25" r="0.9" style="animation-delay:-1.1s;animation-duration:3.7s"/><circle cx="1004" cy="364" r="0.9" style="animation-delay:-1.6s;animation-duration:5.3s"/><circle cx="1305" cy="61" r="1.4" style="animation-delay:-0.5s;animation-duration:4.1s"/><circle cx="901" cy="637" r="1.4" style="animation-delay:-2.2s;animation-duration:4.8s"/><circle cx="724" cy="574" r="1.1" style="animation-delay:-1.9s;animation-duration:4.8s"/><circle cx="295" cy="505" r="0.7" style="animation-delay:-0.9s;animation-duration:5.6s"/></svg></div><div class="wrap grid">
+<div class="reveal"><h2>Projenizi konuşalım</h2><p>Aklınızdaki işi kısaca anlatın; size uygun yolu ve ilk adımı birlikte belirleyelim.</p><form class="ccard cform" id="cform" novalidate><label>Konu<input name="konu" type="text" required maxlength="150" placeholder="Örneğin: Depo el terminali uygulaması"></label><label>Açıklama<textarea name="aciklama" required rows="4" placeholder="İhtiyacınızı kısaca anlatın"></textarea></label><label>E-posta <small>(isteğe bağlı)</small><input name="eposta" type="email" placeholder="Size dönüş yapabilmemiz için"></label><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><button class="btn btn-r" type="submit">Gönder <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="st" id="cform-st" role="status" aria-live="polite"></div></form><a class="btn btn-w" href="tel:+905321733170">Hemen arayın <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="ccard reveal d2"><p class="firm">Yazıpark Bilgi Sistemleri Ltd. Şti.<small>Yazılım geliştirme ve danışmanlık</small></p><dl class="cl"><div><dt>Adres</dt><dd>Ünalan Mah. Sarnıç Sk. No: 3 A1 Blok D: 10, Üsküdar / İstanbul</dd></div><div><dt>Telefon</dt><dd><a href="tel:+905321733170">0532 173 31 70</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:bilgi@hesapes.com">bilgi@hesapes.com</a></dd></div></dl></div></div></div></section>
+</main>
+<footer><div class="wrap"><a href="#" aria-label="Yazıpark"><svg viewBox="0 0 470 100" style="height:26px;width:auto" role="img" aria-label="YAZIPARK"><title>YAZIPARK</title><path fill="#E3373E" fill-rule="evenodd" transform="scale(0.5)" d="M100 0Q144.34 55.66 200 100Q144.34 144.34 100 200Q55.66 144.34 0 100Q55.66 55.66 100 0ZM100 7L170 100L100 193L30 100Z"/><path fill="#FFFFFF" d="M138.7 66.7V52.8L122 33.3H127.3L140.7 49.1H141.2L154.7 33.3H159.7L142.9 52.8V66.7ZM165.2 66.7 182.3 33.3H187.3L204.4 66.7H199.7L195.3 58.1H174L169.7 66.7ZM175.8 54.5H193.5L188.1 43.8Q187.8 43.2 187.4 42.3Q186.9 41.4 186.4 40.4Q186 39.4 185.6 38.5Q185.2 37.6 184.9 37.1H184.5Q184 38.2 183.3 39.5Q182.7 40.9 182.2 42Q181.6 43.2 181.2 43.9ZM215.9 66.7V64.5L242.6 37H217.5V33.3H249.9V35.5L223.1 63H250.3V66.7ZM266.2 66.7V33.3H270.5V66.7ZM289.3 66.7V33.3H312.5Q315.6 33.3 317.9 34.6Q320.2 35.9 321.4 38.2Q322.6 40.5 322.6 43.5Q322.6 46.4 321.4 48.7Q320.2 51 317.9 52.3Q315.7 53.6 312.5 53.6H293.6V66.7ZM293.6 49.9H311.6Q314.9 49.9 316.6 48.1Q318.2 46.4 318.2 43.5Q318.2 41.5 317.5 40.1Q316.7 38.6 315.2 37.8Q313.7 37 311.6 37H293.6ZM330.5 66.7 347.6 33.3H352.6L369.7 66.7H365L360.6 58.1H339.3L335 66.7ZM341.1 54.5H358.8L353.4 43.8Q353.1 43.2 352.7 42.3Q352.2 41.4 351.8 40.4Q351.3 39.4 350.9 38.5Q350.5 37.6 350.2 37.1H349.8Q349.3 38.2 348.7 39.5Q348 40.9 347.5 42Q346.9 43.2 346.6 43.9ZM384.7 66.7V33.3H409.1Q412.3 33.3 414.5 34.6Q416.7 35.9 417.9 38.1Q419 40.3 419 43.1Q419 46.3 417.4 48.8Q415.7 51.3 412.6 52.4L419.9 66.7H415.1L408.2 53.1H389V66.7ZM389 49.5H408.2Q411.3 49.5 413 47.7Q414.7 45.9 414.7 43.2Q414.7 41.3 413.9 39.9Q413.1 38.5 411.7 37.8Q410.3 37 408.2 37H389ZM435.9 66.7V33.3H440.2V53L463.6 33.3H469.4L453.8 46.6L470 66.7H464.5L450.5 49.2L440.2 57.5V66.7Z"/></svg></a><div class="legal"><span>© 2026 Yazıpark Bilgi Sistemleri Ltd. Şti. Tüm hakları saklıdır.</span><span>Ünalan Mah. Sarnıç Sk. No: 3 A1 Blok D: 10, Üsküdar / İstanbul · <a href="tel:+905321733170">0532 173 31 70</a></span></div></div></footer>
+<script>
+(function(){
+  var h=document.querySelector('header');
+  function s(){if(h)h.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',s,{passive:true});s();
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  if(b){b.addEventListener('click',function(){m.classList.toggle('open')});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open')})})}
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<button class="totop" id="totop" aria-label="Sayfanın başına dön"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>
+(function(){
+  var pr=document.getElementById('progress'),tt=document.getElementById('totop'),tl=document.querySelector('.timeline');
+  function onS(){var d=document.documentElement,max=d.scrollHeight-d.clientHeight,y=window.scrollY||d.scrollTop;
+    if(pr)pr.style.transform='scaleX('+(max>0?y/max:0)+')';
+    if(tt)tt.classList.toggle('show',y>700);
+    if(tl){var r=tl.getBoundingClientRect(),vh=window.innerHeight,p=(vh*0.75-r.top)/r.height;p=Math.max(0,Math.min(1,p));tl.style.setProperty('--tp',p)}}
+  window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);onS();
+  if(tt)tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var cf=document.getElementById('cform'),cs=document.getElementById('cform-st');
+  /* Form gönderim adresi. Alıcı e-posta adresi yalnızca arka uçta durur. */
+  var FORM_URL='/api/iletisim';
+  var HATA='Mesajınız gönderilemedi. Lütfen bilgi@hesapes.com adresine yazın ya da 0532 173 31 70 numarasını arayın.';
+  if(cf)cf.addEventListener('submit',function(e){e.preventDefault();var ok=true;
+    [cf.konu,cf.aciklama].forEach(function(f){var bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad)ok=false});
+    var em=cf.eposta;em.classList.toggle('bad',!!em.value&&!em.checkValidity());if(em.classList.contains('bad'))ok=false;
+    if(!ok){cs.textContent='Lütfen konu ve açıklamayı doldurun; e-posta yazdıysanız geçerli olmalı.';return}
+    if(!FORM_URL){cs.textContent=HATA;return}
+    var bt=cf.querySelector('button[type=submit]');bt.disabled=true;cs.textContent='Gönderiliyor…';
+    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({konu:cf.konu.value.trim(),aciklama:cf.aciklama.value.trim(),eposta:em.value.trim(),website:cf.website.value})})
+      .then(function(r){if(!r.ok)throw 0;cf.reset();cs.textContent='Mesajınız bize ulaştı, teşekkür ederiz.'})
+      .catch(function(){cs.textContent=HATA})
+      .then(function(){bt.disabled=false})});
+  document.querySelectorAll('.orbit animateMotion').forEach(function(a){var d=parseFloat(a.getAttribute('dur'))||3,b=parseFloat(a.getAttribute('begin'))||0;a.setAttribute('dur',(d*3)+'s');a.setAttribute('begin',(b*3)+'s')});
+  document.querySelectorAll('.s,.fl,.fc .c,#urunler .prod,.ccard').forEach(function(el){el.classList.add('spot-card');
+    el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+})();
+</script>
+</body>
+</html>
