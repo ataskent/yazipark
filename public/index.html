@@ -379,6 +379,22 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 .hero.uzakta .alaca,.hero.uzakta .kirmizi,.hero.uzakta .stars,.hero.uzakta .grad,.hero.uzakta .hale{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.hero .alaca,.hero .kirmizi,.hero .stars,.hero .grad,.hero .hale{animation:none!important}}
 </style>
+<style id="dar-ekran">
+/* Üst şerit daha dar */
+header .wrap{height:56px}
+header .plate svg{height:25px!important}
+header .menu .cta{padding:6px 18px}
+@media (max-width:980px){.menu{top:56px}header .menu .cta{padding:10px 22px}}
+/* İletişim: eğik üst kenar artık yüksekliğe değil genişliğe bağlı; sayfa daralıp bölüm uzayınca başlığı kesmez */
+.cwrap{--egim:clamp(28px,6.5vw,92px);clip-path:polygon(0 var(--egim),100% 0,100% 100%,0 100%);padding-top:calc(var(--egim) + 52px)}
+.cwrap .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cwrap h2,.cwrap p,.ccard,.cl dd,.cform .st{overflow-wrap:break-word}
+.cform label,.cform input,.cform textarea{min-width:0;max-width:100%}
+@media (max-width:980px){.cwrap .grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:640px){.cwrap{padding-bottom:80px}.cwrap .wrap{padding:0 18px}.cwrap h2{font-size:clamp(1.7rem,8vw,2.2rem);line-height:1.12}.cwrap p{font-size:1.02rem}
+.ccard{padding:26px 20px}.cform{padding:22px 18px}.ccard::before{left:20px;right:20px}
+.ccard .firm{font-size:1.25rem}.ccard .firm small{font-size:.72rem;letter-spacing:.08em}.cl div{padding-left:14px}.cl dd{font-size:1rem}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="#" class="plate" aria-label="Yazıpark ana sayfa"><svg viewBox="0 0 470 100" style="height:30px;width:auto" role="img" aria-label="YAZIPARK"><title>YAZIPARK</title><path fill="#FFFFFF" fill-rule="evenodd" transform="scale(0.5)" d="M100 0Q144.444 55.556 200 100Q144.444 144.444 100 200Q55.556 144.444 0 100Q55.556 55.556 100 0ZM100 17.595L161.803 100L100 182.405L38.197 100Z"/><path fill="#FFFFFF" d="M138.7 66.7V52.8L122 33.3H127.3L140.7 49.1H141.2L154.7 33.3H159.7L142.9 52.8V66.7ZM165.2 66.7 182.3 33.3H187.3L204.4 66.7H199.7L195.3 58.1H174L169.7 66.7ZM175.8 54.5H193.5L188.1 43.8Q187.8 43.2 187.4 42.3Q186.9 41.4 186.4 40.4Q186 39.4 185.6 38.5Q185.2 37.6 184.9 37.1H184.5Q184 38.2 183.3 39.5Q182.7 40.9 182.2 42Q181.6 43.2 181.2 43.9ZM215.9 66.7V64.5L242.6 37H217.5V33.3H249.9V35.5L223.1 63H250.3V66.7ZM266.2 66.7V33.3H270.5V66.7ZM289.3 66.7V33.3H312.5Q315.6 33.3 317.9 34.6Q320.2 35.9 321.4 38.2Q322.6 40.5 322.6 43.5Q322.6 46.4 321.4 48.7Q320.2 51 317.9 52.3Q315.7 53.6 312.5 53.6H293.6V66.7ZM293.6 49.9H311.6Q314.9 49.9 316.6 48.1Q318.2 46.4 318.2 43.5Q318.2 41.5 317.5 40.1Q316.7 38.6 315.2 37.8Q313.7 37 311.6 37H293.6ZM330.5 66.7 347.6 33.3H352.6L369.7 66.7H365L360.6 58.1H339.3L335 66.7ZM341.1 54.5H358.8L353.4 43.8Q353.1 43.2 352.7 42.3Q352.2 41.4 351.8 40.4Q351.3 39.4 350.9 38.5Q350.5 37.6 350.2 37.1H349.8Q349.3 38.2 348.7 39.5Q348 40.9 347.5 42Q346.9 43.2 346.6 43.9ZM384.7 66.7V33.3H409.1Q412.3 33.3 414.5 34.6Q416.7 35.9 417.9 38.1Q419 40.3 419 43.1Q419 46.3 417.4 48.8Q415.7 51.3 412.6 52.4L419.9 66.7H415.1L408.2 53.1H389V66.7ZM389 49.5H408.2Q411.3 49.5 413 47.7Q414.7 45.9 414.7 43.2Q414.7 41.3 413.9 39.9Q413.1 38.5 411.7 37.8Q410.3 37 408.2 37H389ZM435.9 66.7V33.3H440.2V53L463.6 33.3H469.4L453.8 46.6L470 66.7H464.5L450.5 49.2L440.2 57.5V66.7Z"/></svg></a><button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
