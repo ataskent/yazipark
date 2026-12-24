@@ -362,22 +362,20 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 @media (prefers-reduced-motion:reduce){.cue span,.tl.on .n{animation:none}.btn-w::before,.btn-o::before,.fl .ic::after{display:none}}
 </style>
 <style id="isik">
-/* Alacakaranlık: zemin bütün olarak, çok yavaş kırmızıdan mor alacaya, oradan geceye döner; "yapay zeka" karanlıkta ışır; sonra şafak söker */
-.hero{--gun:38s;background:radial-gradient(1400px 900px at 50% 30%,#12122A 0%,#0A0A18 55%,#060610 100%)}
+/* Kırmızıda ağır, karanlıkta hızlı döngü. Alacakaranlık: zemin bütün olarak, çok yavaş kırmızıdan mor alacaya, oradan geceye döner; "yapay zeka" karanlıkta ışır; sonra şafak söker */
+.hero{--gun:36s;background:radial-gradient(1400px 900px at 50% 30%,#12122A 0%,#0A0A18 55%,#060610 100%)}
 .hero .alaca,.hero .kirmizi{position:absolute;inset:0;z-index:0;pointer-events:none;will-change:opacity}
-.hero .alaca{background:radial-gradient(1400px 900px at 50% 30%,#5A1730 0%,#3B1128 55%,#220B1E 100%);animation:alaca var(--gun) linear infinite}
-.hero .kirmizi{background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%);animation:kirmizi var(--gun) linear infinite}
-@keyframes kirmizi{0%,6%{opacity:1;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}32%,72%{opacity:0;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}98%,100%{opacity:1}}
-@keyframes alaca{0%,16%{opacity:1;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}42%,62%{opacity:0;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}88%,100%{opacity:1}}
-.hero .stars{animation:yildizlar var(--gun) linear infinite}
-@keyframes yildizlar{0%,14%{opacity:.3;animation-timing-function:ease-in-out}42%,62%{opacity:1;animation-timing-function:ease-in-out}90%,100%{opacity:.3}}
-.hero .grad{animation:isikYazi var(--gun) linear infinite}
-@keyframes isikYazi{0%,8%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0);animation-timing-function:ease-in-out}
- 40%,64%{text-shadow:0 0 12px rgba(255,255,255,.75),0 0 36px rgba(255,205,180,.6),0 0 90px rgba(255,150,120,.55);animation-timing-function:ease-in-out}
- 96%,100%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)}}
+.hero .alaca{background:radial-gradient(1400px 900px at 50% 30%,#5A1730 0%,#3B1128 55%,#220B1E 100%);animation:alaca var(--gun) linear -4s infinite}
+.hero .kirmizi{background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%);animation:kirmizi var(--gun) linear -4s infinite}
+@keyframes kirmizi{0%,28%{opacity:1;animation-timing-function:cubic-bezier(.55,0,.85,.65)}50%,55%{opacity:0;animation-timing-function:cubic-bezier(.15,.35,.45,1)}84%,100%{opacity:1}}
+@keyframes alaca{0%,38%{opacity:1;animation-timing-function:cubic-bezier(.55,0,.85,.65)}52%,54%{opacity:0;animation-timing-function:cubic-bezier(.15,.35,.45,1)}70%,100%{opacity:1}}
+.hero .stars{animation:yildizlar var(--gun) linear -4s infinite}
+@keyframes yildizlar{0%,30%{opacity:.3;animation-timing-function:cubic-bezier(.55,0,.85,.65)}51%,55%{opacity:1;animation-timing-function:cubic-bezier(.15,.35,.45,1)}80%,100%{opacity:.3}}
+.hero .grad{animation:isikYazi var(--gun) linear -4s infinite}
+@keyframes isikYazi{0%,28%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0);animation-timing-function:cubic-bezier(.55,0,.85,.65)}50%,55%{text-shadow:0 0 12px rgba(255,255,255,.75),0 0 36px rgba(255,205,180,.6),0 0 90px rgba(255,150,120,.55);animation-timing-function:cubic-bezier(.15,.35,.45,1)}82%,100%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)}}
 .hero .hale{position:absolute;left:50%;top:50%;width:min(1000px,150vw);height:460px;margin:-230px 0 0 max(-500px,-75vw);z-index:-1;pointer-events:none;opacity:0;
- background:radial-gradient(closest-side,rgba(255,200,170,.34) 0%,rgba(255,180,150,.25) 18%,rgba(250,150,125,.15) 38%,rgba(235,120,105,.07) 60%,rgba(220,100,95,.02) 80%,transparent 100%);animation:hale var(--gun) linear infinite}
-@keyframes hale{0%,10%{opacity:0;animation-timing-function:ease-in-out}42%,62%{opacity:1;animation-timing-function:ease-in-out}94%,100%{opacity:0}}
+ background:radial-gradient(closest-side,rgba(255,200,170,.34) 0%,rgba(255,180,150,.25) 18%,rgba(250,150,125,.15) 38%,rgba(235,120,105,.07) 60%,rgba(220,100,95,.02) 80%,transparent 100%);animation:hale var(--gun) linear -4s infinite}
+@keyframes hale{0%,30%{opacity:0;animation-timing-function:cubic-bezier(.55,0,.85,.65)}51%,55%{opacity:1;animation-timing-function:cubic-bezier(.15,.35,.45,1)}80%,100%{opacity:0}}
 .hero.uzakta .alaca,.hero.uzakta .kirmizi,.hero.uzakta .stars,.hero.uzakta .grad,.hero.uzakta .hale{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.hero .alaca,.hero .kirmizi,.hero .stars,.hero .grad,.hero .hale{animation:none!important}}
 </style>
