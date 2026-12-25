@@ -362,22 +362,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 @media (prefers-reduced-motion:reduce){.cue span,.tl.on .n{animation:none}.btn-w::before,.btn-o::before,.fl .ic::after{display:none}}
 </style>
 <style id="isik">
-/* Kırmızıda ağır, karanlıkta hızlı döngü. Alacakaranlık: zemin bütün olarak, çok yavaş kırmızıdan mor alacaya, oradan geceye döner; "yapay zeka" karanlıkta ışır; sonra şafak söker */
-.hero{--gun:36s;background:radial-gradient(1400px 900px at 50% 30%,#12122A 0%,#0A0A18 55%,#060610 100%)}
-.hero .alaca,.hero .kirmizi{position:absolute;inset:0;z-index:0;pointer-events:none;will-change:opacity}
-.hero .alaca{background:radial-gradient(1400px 900px at 50% 30%,#5A1730 0%,#3B1128 55%,#220B1E 100%);animation:alaca var(--gun) linear -4s infinite}
-.hero .kirmizi{background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%);animation:kirmizi var(--gun) linear -4s infinite}
-@keyframes kirmizi{0%,28%{opacity:1;animation-timing-function:cubic-bezier(.55,0,.85,.65)}50%,55%{opacity:0;animation-timing-function:cubic-bezier(.15,.35,.45,1)}84%,100%{opacity:1}}
-@keyframes alaca{0%,38%{opacity:1;animation-timing-function:cubic-bezier(.55,0,.85,.65)}52%,54%{opacity:0;animation-timing-function:cubic-bezier(.15,.35,.45,1)}70%,100%{opacity:1}}
-.hero .stars{animation:yildizlar var(--gun) linear -4s infinite}
-@keyframes yildizlar{0%,30%{opacity:.3;animation-timing-function:cubic-bezier(.55,0,.85,.65)}51%,55%{opacity:1;animation-timing-function:cubic-bezier(.15,.35,.45,1)}80%,100%{opacity:.3}}
-.hero .grad{animation:isikYazi var(--gun) linear -4s infinite}
-@keyframes isikYazi{0%,28%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0);animation-timing-function:cubic-bezier(.55,0,.85,.65)}50%,55%{text-shadow:0 0 12px rgba(255,255,255,.75),0 0 36px rgba(255,205,180,.6),0 0 90px rgba(255,150,120,.55);animation-timing-function:cubic-bezier(.15,.35,.45,1)}82%,100%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)}}
+/* Zemin kırmızıdır. Karanlık, turda iki kez rastgele bir yönden gelip asimetrik geçer; yerini, biçimini ve zamanını sondaki betik seçer */
+.hero{background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%)}
+.hero .gece{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.hero .neb{display:none}
+.hero .stars{opacity:.3}
 .hero .hale{position:absolute;left:50%;top:50%;width:min(1000px,150vw);height:460px;margin:-230px 0 0 max(-500px,-75vw);z-index:-1;pointer-events:none;opacity:0;
- background:radial-gradient(closest-side,rgba(255,200,170,.34) 0%,rgba(255,180,150,.25) 18%,rgba(250,150,125,.15) 38%,rgba(235,120,105,.07) 60%,rgba(220,100,95,.02) 80%,transparent 100%);animation:hale var(--gun) linear -4s infinite}
-@keyframes hale{0%,30%{opacity:0;animation-timing-function:cubic-bezier(.55,0,.85,.65)}51%,55%{opacity:1;animation-timing-function:cubic-bezier(.15,.35,.45,1)}80%,100%{opacity:0}}
-.hero.uzakta .alaca,.hero.uzakta .kirmizi,.hero.uzakta .stars,.hero.uzakta .grad,.hero.uzakta .hale{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.hero .alaca,.hero .kirmizi,.hero .stars,.hero .grad,.hero .hale{animation:none!important}}
+ background:radial-gradient(closest-side,rgba(255,200,170,.34) 0%,rgba(255,180,150,.25) 18%,rgba(250,150,125,.15) 38%,rgba(235,120,105,.07) 60%,rgba(220,100,95,.02) 80%,transparent 100%)}
+.hero .grad{animation:none}
 </style>
 <style id="dar-ekran">
 /* Üst şerit daha dar */
@@ -443,7 +435,7 @@ header .menu .cta{padding:6px 18px}
 <header><div class="wrap"><a href="#" class="plate" aria-label="Yazıpark ana sayfa"><svg viewBox="0 0 470 100" style="height:30px;width:auto" role="img" aria-label="YAZIPARK"><title>YAZIPARK</title><path fill="#FFFFFF" fill-rule="evenodd" transform="scale(0.5)" d="M100 0Q144.444 55.556 200 100Q144.444 144.444 100 200Q55.556 144.444 0 100Q55.556 55.556 100 0ZM100 17.595L161.803 100L100 182.405L38.197 100Z"/><path fill="#FFFFFF" d="M138.7 66.7V52.8L122 33.3H127.3L140.7 49.1H141.2L154.7 33.3H159.7L142.9 52.8V66.7ZM165.2 66.7 182.3 33.3H187.3L204.4 66.7H199.7L195.3 58.1H174L169.7 66.7ZM175.8 54.5H193.5L188.1 43.8Q187.8 43.2 187.4 42.3Q186.9 41.4 186.4 40.4Q186 39.4 185.6 38.5Q185.2 37.6 184.9 37.1H184.5Q184 38.2 183.3 39.5Q182.7 40.9 182.2 42Q181.6 43.2 181.2 43.9ZM215.9 66.7V64.5L242.6 37H217.5V33.3H249.9V35.5L223.1 63H250.3V66.7ZM266.2 66.7V33.3H270.5V66.7ZM289.3 66.7V33.3H312.5Q315.6 33.3 317.9 34.6Q320.2 35.9 321.4 38.2Q322.6 40.5 322.6 43.5Q322.6 46.4 321.4 48.7Q320.2 51 317.9 52.3Q315.7 53.6 312.5 53.6H293.6V66.7ZM293.6 49.9H311.6Q314.9 49.9 316.6 48.1Q318.2 46.4 318.2 43.5Q318.2 41.5 317.5 40.1Q316.7 38.6 315.2 37.8Q313.7 37 311.6 37H293.6ZM330.5 66.7 347.6 33.3H352.6L369.7 66.7H365L360.6 58.1H339.3L335 66.7ZM341.1 54.5H358.8L353.4 43.8Q353.1 43.2 352.7 42.3Q352.2 41.4 351.8 40.4Q351.3 39.4 350.9 38.5Q350.5 37.6 350.2 37.1H349.8Q349.3 38.2 348.7 39.5Q348 40.9 347.5 42Q346.9 43.2 346.6 43.9ZM384.7 66.7V33.3H409.1Q412.3 33.3 414.5 34.6Q416.7 35.9 417.9 38.1Q419 40.3 419 43.1Q419 46.3 417.4 48.8Q415.7 51.3 412.6 52.4L419.9 66.7H415.1L408.2 53.1H389V66.7ZM389 49.5H408.2Q411.3 49.5 413 47.7Q414.7 45.9 414.7 43.2Q414.7 41.3 413.9 39.9Q413.1 38.5 411.7 37.8Q410.3 37 408.2 37H389ZM435.9 66.7V33.3H440.2V53L463.6 33.3H469.4L453.8 46.6L470 66.7H464.5L450.5 49.2L440.2 57.5V66.7Z"/></svg></a><button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
 <nav class="menu" id="menu"><a href="#yapay-zeka">Yapay Zeka</a><a href="#urunler">Ürünler</a><a href="#hizmetler">Hizmetler</a><a href="#surec">Nasıl Çalışırız</a><a class="cta" href="#iletisim">İletişim</a></nav></div></header>
 <main>
-<div class="hero"><div class="alaca" aria-hidden="true"></div><div class="kirmizi" aria-hidden="true"></div><svg class="shapes" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<div class="hero"><div class="gece" aria-hidden="true"></div><svg class="shapes" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g class="drift"><path class="f" d="M1150 -60 L1450 240 L1150 540 L850 240 Z"/><path d="M1150 20 L1370 240 L1150 460 L930 240 Z"/></g>
 <g class="drift b"><path d="M120 480 L280 640 L120 800 L-40 640 Z"/><path class="f" d="M380 60 l40 40 -40 40 -40 -40z"/></g>
 <path d="M0 700 C300 600 500 760 800 650 S1200 560 1400 620"/>
@@ -580,7 +572,7 @@ header .menu .cta{padding:6px 18px}
 })();
 </script>
 <script>
-/* Giriş ekrandan çıkınca gün döngüsünü durdur */
+/* Giriş ekrandan çıkınca slayt ve karanlık geçişleri bekler */
 (function(){
   var h=document.querySelector('.hero');
   if(h&&'IntersectionObserver' in window)new IntersectionObserver(function(e){h.classList.toggle('uzakta',!e[0].isIntersecting)}).observe(h);
@@ -604,6 +596,34 @@ header .menu .cta{padding:6px 18px}
   k.addEventListener('touchend',function(e){if(x0===null)return;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)git(i+(dx<0?1:-1))},{passive:true});
   if(!az)setInterval(function(){if(durdu||ust||document.hidden||h.classList.contains('uzakta'))return;if(++t>=9)git(i+1)},1000);
+})();
+</script>
+<script>
+/* Karanlık geçişleri: 36 sn'lik turda iki kez, rastgele anda, yönde ve biçimde; siyaha hızlı girer, kalan sürede zemin kırmızıdır */
+(function(){
+  var h=document.querySelector('.hero'),g=h&&h.querySelector('.gece');
+  if(!g||!g.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var TUR=36000,son=[];
+  function r(a,b){return a+Math.random()*(b-a)}
+  function yer(){var p,i=0;do{p={x:r(.05,.95),y:r(.05,.95)}}while(++i<60&&(Math.abs(p.x-.5)<.14||son.some(function(q){return Math.hypot(p.x-q.x,p.y-q.y)<.42})));
+    son.push(p);if(son.length>2)son.shift();return p}
+  function gecis(){
+    if(document.hidden||h.classList.contains('uzakta'))return;
+    var W=h.clientWidth,H=h.clientHeight,B=Math.max(W,H*1.1),w=B*r(1.15,1.5),y=Math.max(B*r(.7,1),H*1.05),p=yer(),z=[],i;
+    for(i=0;i<3;i++){var c=i?[r(22,78),r(22,78),r(16,30),r(16,34)]:[r(42,58),r(42,58),r(34,41),r(32,41)];
+      z.push('radial-gradient('+c[2]+'% '+c[3]+'% at '+c[0]+'% '+c[1]+'%,rgba(8,7,18,.97) 0%,rgba(10,7,20,.93) 38%,rgba(34,11,30,.74) 62%,rgba(70,18,40,.34) 82%,rgba(110,22,34,0) 100%)')}
+    g.style.width=w+'px';g.style.height=y+'px';g.style.background=z.join(',');
+    var x0=p.x*W-w/2,y0=p.y*H-y/2,a=r(0,6.283),c2=a+r(1.9,4.4),d=r(-35,35),u=B*r(.35,.55),v=B*r(.3,.5);
+    function t(ac,k,o,dn){return 'translate('+(x0+Math.cos(ac)*k)+'px,'+(y0+Math.sin(ac)*k)+'px) rotate('+dn+'deg) scale('+o+')'}
+    var gir=r(1700,2300),kal=r(700,1400),cik=r(2600,3400),T=gir+kal+cik,f1=gir/T,f2=(gir+kal)/T,G='cubic-bezier(.45,0,.4,1)',dy=r(-14,14);
+    g.animate([{opacity:0,transform:t(a,u,.85,d),easing:G},{opacity:1,transform:t(a,0,1,d+dy*.4),offset:f1},{opacity:1,transform:t(c2,B*.04,1.03,d+dy*.6),offset:f2,easing:G},{opacity:0,transform:t(c2,v,1.12,d+dy)}],T);
+    function parla(el,x,m){var q=[Object.assign({easing:G},x),Object.assign({offset:f1},m),Object.assign({offset:f2,easing:G},m),x];el.animate(q,T)}
+    h.querySelectorAll('.stars').forEach(function(e){parla(e,{opacity:.3},{opacity:1})});
+    h.querySelectorAll('.hale').forEach(function(e){parla(e,{opacity:0},{opacity:1})});
+    h.querySelectorAll('.grad').forEach(function(e){parla(e,{textShadow:'0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)'},{textShadow:'0 0 12px rgba(255,255,255,.75),0 0 36px rgba(255,205,180,.6),0 0 90px rgba(255,150,120,.55)'})});
+  }
+  function tur(){setTimeout(gecis,r(3000,12000));setTimeout(gecis,r(20000,28500));setTimeout(tur,TUR)}
+  tur();
 })();
 </script>
 </body>
