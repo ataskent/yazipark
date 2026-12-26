@@ -364,12 +364,19 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 <style id="isik">
 /* Zemin kırmızıdır. Karanlık, turda iki kez rastgele bir yönden gelip asimetrik geçer; yerini, biçimini ve zamanını sondaki betik seçer */
 .hero{background:radial-gradient(1200px 700px at 50% 30%,#D4262B 0%,#B01A1E 45%,#7A0F12 100%)}
-.hero .gece{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.hero .gece{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0}
+.hero .gece canvas{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
 .hero .neb{display:none}
 .hero .stars{opacity:.3}
 .hero .hale{position:absolute;left:50%;top:50%;width:min(1000px,150vw);height:460px;margin:-230px 0 0 max(-500px,-75vw);z-index:-1;pointer-events:none;opacity:0;
  background:radial-gradient(closest-side,rgba(255,200,170,.34) 0%,rgba(255,180,150,.25) 18%,rgba(250,150,125,.15) 38%,rgba(235,120,105,.07) 60%,rgba(220,100,95,.02) 80%,transparent 100%)}
 .hero .grad{animation:none}
+/* Vurgulu kelime: her slayt gelince kendi kelimesi parlar, sonra hafif bir ışıltıda kalır */
+@keyframes kelime{0%,6%{text-shadow:0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)}24%,62%{text-shadow:0 0 12px rgba(255,255,255,.8),0 0 36px rgba(255,205,180,.65),0 0 90px rgba(255,150,120,.55)}100%{text-shadow:0 0 12px rgba(255,255,255,.28),0 0 36px rgba(255,205,180,.2),0 0 90px rgba(255,150,120,.14)}}
+@keyframes kelimeHale{0%,6%{opacity:0}24%,62%{opacity:1}100%{opacity:.3}}
+.hero .sl.on .grad{animation:kelime 8s ease-in-out both}
+.hero .sl.on .hale{animation:kelimeHale 8s ease-in-out both}
+@media (prefers-reduced-motion:reduce){.hero .sl.on .grad{animation:none;text-shadow:0 0 12px rgba(255,255,255,.45),0 0 36px rgba(255,205,180,.3)}.hero .sl.on .hale{animation:none;opacity:.4}}
 </style>
 <style id="dar-ekran">
 /* Üst şerit daha dar */
@@ -445,7 +452,7 @@ header .menu .cta{padding:6px 18px}
 <div class="reveal d1"><div class="slayt" id="slayt" role="group" aria-roledescription="slayt gösterisi" aria-label="Tanıtım"><div class="sl on"><h1>Yazılımı <span class="grad">yapay zeka<span class="hale" aria-hidden="true"></span></span> ile işinizin merkezine taşıyoruz</h1><p>Yazıpark Bilgi Sistemleri, 2014'ten bu yana işletmelere özel yazılım geliştiriyor, kurumsal sistemleri birbirine bağlıyor ve yapay zekayı günlük işin içine yerleştiriyor.</p></div>
 <div class="sl"><h2>Fatura, irsaliye ve siparişi <span class="grad">kendi okuyan<span class="hale" aria-hidden="true"></span></span> sistemler kuruyoruz</h2><p>Gelen belgeyi yapay zeka okur, bilgileri ERP'nize aktarır. Kritik işlemler sizin onayınızla yapılır, her adım kayıt altında kalır.</p></div>
 <div class="sl"><h2>Ayrı çalışan sistemlerinizi <span class="grad">tek akışta<span class="hale" aria-hidden="true"></span></span> buluşturuyoruz</h2><p>Kullandığınız programları birbirine bağlıyoruz. Bilgi bir yere girilince diğerlerine de ulaşır, aynı işi iki kez yapmazsınız.</p></div>
-<div class="sl"><h2>Projenize sıfırdan değil, <span class="grad">sağlam bir zeminden<span class="hale" aria-hidden="true"></span></span> başlıyoruz</h2><p>Uygulamanızı, birikimimizle geliştirdiğimiz RAX Framework üzerinde kuruyoruz. Temel hazır olduğu için doğrudan sizin işinize odaklanır, canlıya aldıktan sonra da yanınızda oluruz.</p></div>
+<div class="sl"><h2>Projenizi sıfırdan değil, <span class="grad">sağlam bir altyapı<span class="hale" aria-hidden="true"></span></span> üzerine kuruyoruz</h2><p>Uygulamanızı, birikimimizle geliştirdiğimiz RAX Framework üzerinde kuruyoruz. Temel hazır olduğu için doğrudan sizin işinize odaklanır, canlıya aldıktan sonra da yanınızda oluruz.</p></div>
 </div>
 <div class="slnok" id="slnok"><button type="button" class="nk on" aria-label="1. tanıtım yazısı" aria-current="true"><i></i></button><button type="button" class="nk" aria-label="2. tanıtım yazısı"><i></i></button><button type="button" class="nk" aria-label="3. tanıtım yazısı"><i></i></button><button type="button" class="nk" aria-label="4. tanıtım yazısı"><i></i></button><button type="button" class="dur" aria-label="Slaytı durdur"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path class="p1" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="p2" d="M2.5 1l8 5-8 5z"/></svg></button></div>
 <div class="btns"><a class="btn btn-w" href="#iletisim">Projenizi konuşalım <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#hizmetler">Hizmetlerimiz</a></div>
@@ -461,7 +468,7 @@ header .menu .cta{padding:6px 18px}
 <div class="fl reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><b>Belgeden sisteme</b><span>Fatura, irsaliye ve sipariş belgelerini okuyup ERP'ye aktarma.</span></div></div>
 <div class="fl reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg></div><div><b>Ölçülebilir sonuç</b><span>Tamamlanan iş sayısı, süre ve maliyet raporları.</span></div></div></div>
 </div></section>
-<section id="urunler"><div class="wrap"><div class="title reveal"><span class="k">Ürünlerimiz</span><h2>Kendi geliştirdiğimiz ürünler</h2><p>Uygulamalarımızı RAX Framework üzerinde geliştiriyoruz; işe sıfırdan değil, sağlam bir zeminden başlıyoruz.</p></div>
+<section id="urunler"><div class="wrap"><div class="title reveal"><span class="k">Ürünlerimiz</span><h2>Kendi geliştirdiğimiz ürünler</h2><p>Uygulamalarımızı RAX Framework üzerinde geliştiriyoruz; işinizi sıfırdan değil, sağlam bir altyapı üzerine kuruyoruz.</p></div>
 <div class="products">
       <article class="prod reveal">
         <div class="art" aria-hidden="true">
@@ -604,23 +611,51 @@ header .menu .cta{padding:6px 18px}
   var h=document.querySelector('.hero'),g=h&&h.querySelector('.gece');
   if(!g||!g.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var TUR=36000,son=[];
+  var YAY=false;try{CSS.registerProperty({name:'--yay',syntax:'<length>',inherits:false,initialValue:'0px'});YAY=true}catch(_){}
   function r(a,b){return a+Math.random()*(b-a)}
   function yer(){var p,i=0;do{p={x:r(.05,.95),y:r(.05,.95)}}while(++i<60&&(Math.abs(p.x-.5)<.14||son.some(function(q){return Math.hypot(p.x-q.x,p.y-q.y)<.42})));
     son.push(p);if(son.length>2)son.shift();return p}
+  function gurultu(N){var o=new Float32Array(N*N),amp=1,top=0,c=3,q,x,y,k;
+    for(q=0;q<5;q++,c*=2,amp*=.5){var gr=new Float32Array((c+2)*(c+2));for(k=0;k<gr.length;k++)gr[k]=Math.random();top+=amp;
+      for(y=0;y<N;y++){var fy=y/N*c,y0=fy|0,ty=fy-y0;ty=ty*ty*(3-2*ty);
+        for(x=0;x<N;x++){var fx=x/N*c,x0=fx|0,tx=fx-x0,i0=y0*(c+2)+x0;tx=tx*tx*(3-2*tx);
+          o[y*N+x]+=amp*((gr[i0]*(1-tx)+gr[i0+1]*tx)*(1-ty)+(gr[i0+c+2]*(1-tx)+gr[i0+c+3]*tx)*ty)}}}
+    for(k=0;k<o.length;k++)o[k]/=top;return o}
+  function kes(v){return v<0?0:v>1?1:v*v*(3-2*v)}
+  function bulut(){var N=256,cv=document.createElement('canvas'),x,y,k;cv.width=cv.height=N;
+    var ctx=cv.getContext('2d'),im=ctx.createImageData(N,N),d=im.data,A=gurultu(N),C=gurultu(N),S=gurultu(N);
+    for(y=0;y<N;y++)for(x=0;x<N;x++){k=y*N+x;var dx=x/N*2-1,dy=y/N*2-1,f=1-Math.sqrt(dx*dx+dy*dy);
+      var al=kes((f*1.25+(A[k]-.5)*1.7-.3)/.5)*kes(f*4)*(.42+.58*kes((S[k]-.32)/.36))*.97,t=kes((C[k]-.4)/.2);
+      d[k*4]=4+7*t;d[k*4+1]=5+21*t;d[k*4+2]=12+68*t;d[k*4+3]=al*255}
+    ctx.putImageData(im,0,0);return cv}
   function gecis(){
     if(document.hidden||h.classList.contains('uzakta'))return;
-    var W=h.clientWidth,H=h.clientHeight,B=Math.max(W,H*1.1),w=B*r(1.15,1.5),y=Math.max(B*r(.7,1),H*1.05),p=yer(),z=[],i;
-    for(i=0;i<3;i++){var c=i?[r(22,78),r(22,78),r(16,30),r(16,34)]:[r(42,58),r(42,58),r(34,41),r(32,41)];
-      z.push('radial-gradient('+c[2]+'% '+c[3]+'% at '+c[0]+'% '+c[1]+'%,rgba(6,12,40,.97) 0%,rgba(9,18,54,.93) 38%,rgba(26,26,74,.74) 62%,rgba(66,24,66,.34) 82%,rgba(110,22,34,0) 100%)')}
-    g.style.width=w+'px';g.style.height=y+'px';g.style.background=z.join(',');
-    var x0=p.x*W-w/2,y0=p.y*H-y/2,a=r(0,6.283),c2=a+r(1.9,4.4),d=r(-35,35),u=B*r(.35,.55),v=B*r(.3,.5);
-    function t(ac,k,o,dn){return 'translate('+(x0+Math.cos(ac)*k)+'px,'+(y0+Math.sin(ac)*k)+'px) rotate('+dn+'deg) scale('+o+')'}
-    var gir=r(1700,2300),kal=r(700,1400),cik=r(2600,3400),T=gir+kal+cik,f1=gir/T,f2=(gir+kal)/T,G='cubic-bezier(.45,0,.4,1)',dy=r(-14,14);
-    g.animate([{opacity:0,transform:t(a,u,.85,d),easing:G},{opacity:1,transform:t(a,0,1,d+dy*.4),offset:f1},{opacity:1,transform:t(c2,B*.04,1.03,d+dy*.6),offset:f2,easing:G},{opacity:0,transform:t(c2,v,1.12,d+dy)}],T);
+    var W=h.clientWidth,H=h.clientHeight,B=Math.max(W,H*1.1),p=yer(),i;
+    var a=r(0,6.283),c2=a+r(1.9,4.4),gir=r(3400,4400),kal=r(900,1600),cik=r(3000,3900),T=gir+kal+cik,f1=gir/T,f2=(gir+kal)/T,G='cubic-bezier(.45,0,.4,1)';
+    g.textContent='';g.style.cssText='width:'+W+'px;height:'+H+'px';
+    /* Bulut: gürültüden üretilen tek parça doku; içi mavi-siyah alaca, saydamlığı yer yer değişir, kenarı lifli dağılır.
+       Gün doğumu gibi: bir kenardan süzülerek gelir, geldikçe yayılır, sonra incelerek dağılır */
+    var ox=p.x*W+Math.cos(a)*B*.8,oy=p.y*H+Math.sin(a)*B*.8,R=B*2.2,
+      M='radial-gradient(circle at '+ox+'px '+oy+'px,#000 0,#000 calc(var(--yay)*.55),transparent var(--yay))';
+    if(YAY){g.style.webkitMaskImage=M;g.style.maskImage=M}
+    for(i=0;i<2;i++){
+      var e=bulut(),w=B*r(1.25,1.6),k=w*r(.68,.9),cx=p.x*W+(i?B*r(-.12,.12):0),cy=p.y*H+(i?B*r(-.1,.1):0),d=r(0,360),
+        gu=B*r(.3,.42),su=B*r(.06,.1),dn=r(-14,14);
+      e.style.cssText='width:'+w+'px;height:'+k+'px;margin:'+(-k/2)+'px 0 0 '+(-w/2)+'px;opacity:'+(i?.8:1);
+      g.appendChild(e);
+      e.animate([
+        {transform:'translate('+(cx+Math.cos(a)*gu)+'px,'+(cy+Math.sin(a)*gu)+'px) rotate('+d+'deg) scale(.92)',easing:'cubic-bezier(.3,.3,.3,1)'},
+        {transform:'translate('+cx+'px,'+cy+'px) rotate('+(d+dn*.5)+'deg) scale(1)',offset:f1,easing:'linear'},
+        {transform:'translate('+(cx-Math.cos(a)*su)+'px,'+(cy-Math.sin(a)*su)+'px) rotate('+(d+dn)+'deg) scale(1.14)'}],{duration:T,fill:'forwards'});
+    }
+    g.animate([
+      {opacity:YAY?1:0,'--yay':B*.1+'px',easing:'cubic-bezier(.4,.25,.4,1)'},
+      {opacity:1,'--yay':R+'px',offset:f1},
+      {opacity:1,'--yay':R*1.08+'px',offset:f2,easing:G},
+      {opacity:0,'--yay':R*1.3+'px'}],T);
+    setTimeout(function(){if(!g.getAnimations||!g.getAnimations({subtree:true}).length)g.textContent=''},T+200);
     function parla(el,x,m){var q=[Object.assign({easing:G},x),Object.assign({offset:f1},m),Object.assign({offset:f2,easing:G},m),x];el.animate(q,T)}
     h.querySelectorAll('.stars').forEach(function(e){parla(e,{opacity:.3},{opacity:1})});
-    h.querySelectorAll('.hale').forEach(function(e){parla(e,{opacity:0},{opacity:1})});
-    h.querySelectorAll('.grad').forEach(function(e){parla(e,{textShadow:'0 0 12px rgba(255,255,255,0),0 0 36px rgba(255,205,180,0),0 0 90px rgba(255,150,120,0)'},{textShadow:'0 0 12px rgba(255,255,255,.75),0 0 36px rgba(255,205,180,.6),0 0 90px rgba(255,150,120,.55)'})});
   }
   function tur(){setTimeout(gecis,r(3000,12000));setTimeout(gecis,r(20000,28500));setTimeout(tur,TUR)}
   tur();
