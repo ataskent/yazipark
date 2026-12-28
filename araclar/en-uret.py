@@ -14,7 +14,7 @@ ADRES = "Ünalan Mah. Sarnıç Sk. New City İstanbul A1 Blok No: 3/A1 İç Kap�
 AYNI = {
     "YAZIPARK", "Yazıpark", "RAX Framework", "Reflex Asistan", "Yazıpark Bilgi Sistemleri",
     "Yazıpark Bilgi Sistemleri Limited Şirketi", "YAZIPARK BİLGİ SİSTEMLERİ LİMİTED ŞİRKETİ",
-    "(YAZIPARK BILGI SISTEMLERI LIMITED SIRKETI)", "bilgi@hesapes.com", "CRM", "·",
+    "YAZIPARK BILGI SISTEMLERI LIMITED SIRKETI", "bilgi@hesapes.com", "CRM", "·",
     ".NET", "PostgreSQL", "Blazor", ".NET MAUI", "REST API", "API", "SQL", "AI", "Model", "λ", "f(x)", "0x1F",
 }
 
